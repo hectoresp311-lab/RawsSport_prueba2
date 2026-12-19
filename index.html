@@ -162,7 +162,7 @@
         </h1>
     </div>
 
-    <!-- BARRA DE NAVEGACIÓN SUPERIOR (SIN BOTÓN "TODOS") -->
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
     <header class="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-beige-arena/15">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[5.5rem] sm:min-h-[6.5rem] py-2 flex items-center justify-between gap-2 sm:gap-4">
             
@@ -182,6 +182,11 @@
                         data-filtro-cat="nuevo"
                         class="btn-cat shrink-0 px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 bg-transparent text-beige-arena border border-beige-arena/30 hover:border-beige-arena cursor-pointer">
                     Nuevo
+                </button>
+                <button onclick="cambiarSeccion('resenas')" 
+                        data-filtro-cat="resenas"
+                        class="btn-cat shrink-0 px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 bg-transparent text-beige-arena border border-beige-arena/30 hover:border-beige-arena cursor-pointer">
+                    Reseñas
                 </button>
             </nav>
 
@@ -211,7 +216,7 @@
             </h2>
         </div>
 
-        <!-- Cuadrícula de Marcas o Productos -->
+        <!-- Cuadrícula de Marcas, Productos o Reseñas -->
         <section id="grid-catalogo" 
                  aria-label="Catálogo"
                  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -268,9 +273,9 @@
     </div>
 
     <!-- ARCHIVO EXTERNO DE MARCAS Y PRODUCTOS -->
-    <script src="productos.js"></script>
+    <script src="productos.js?v=3"></script>
 
-    <!-- LÓGICA DE NAVEGACIÓN Y ZOOM -->
+    <!-- LÓGICA DE NAVEGACIÓN, ZOOM Y RESEÑAS -->
     <script>
         let imagenesZoomActuales = [];
         let indiceZoomActual = 0;
@@ -323,6 +328,9 @@
                 encabezado.classList.add('hidden');
                 const nuevos = productos.filter(item => item.nuevo === true);
                 renderizarProductos(nuevos);
+            } else if (seccion === 'resenas') {
+                encabezado.classList.add('hidden');
+                mostrarSeccionResenas();
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -410,7 +418,6 @@
                        </span>`
                     : '';
 
-                // Pequeño indicador en esquina inferior derecha si tiene más de 1 foto
                 const indicadorGaleria = totalFotos > 1
                     ? `<span class="absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-full bg-black/75 border border-beige-arena/30 text-beige-crema text-[10px] font-semibold tracking-wider">
                            1/${totalFotos} fotos
@@ -457,7 +464,7 @@
             actualizarVistaZoom();
 
             document.getElementById('modal-zoom').classList.remove('hidden');
-            document.body.style.overflow = 'hidden'; // Evita scroll del fondo
+            document.body.style.overflow = 'hidden';
         }
 
         function actualizarVistaZoom() {
@@ -489,7 +496,21 @@
 
         function cerrarZoom() {
             document.getElementById('modal-zoom').classList.add('hidden');
-            document.body.style.overflow = ''; // Restaura el scroll
+            document.body.style.overflow = '';
+        }
+
+        /* 5. Apartado de Reseñas (temporalmente en construcción) */
+        function mostrarSeccionResenas() {
+            const contenedor = document.getElementById('grid-catalogo');
+            contenedor.innerHTML = `
+                <div class="col-span-full flex flex-col items-center justify-center py-24 px-4 text-center animar-filtrado">
+                    <div class="bg-negro-tarjeta border border-beige-arena/20 rounded-2xl px-8 py-12 max-w-md w-full shadow-xl">
+                        <h2 class="font-serif text-2xl sm:text-3xl font-semibold uppercase tracking-widest text-beige-crema">
+                            Trabajando en ello
+                        </h2>
+                    </div>
+                </div>
+            `;
         }
     </script>
 </body>

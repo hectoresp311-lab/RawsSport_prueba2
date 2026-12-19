@@ -8,14 +8,14 @@ const marcas = [
     { id: "civil_regime", nombre: "Civil Regime", imagen: "img/Civilregime_logo.jpeg" },
     { id: "darcsport", nombre: "Darc Sport", imagen: "img/Darcsport_logo.jpeg" },
     { id: "controlled_insanity", nombre: "Controlled Insanity", imagen: "img/Kontrolledinsanity_logo.jpeg" },
-    { id: "berserk", nombre: "Berserk", imagen: "img/Berserker_logo.jpeg" }
+    { id: "berserk", nombre: "Berserk", imagen: "img/Berserker_logo.jpeg" },
+    { id: "extras", nombre: "Extras", imagen: "img/rawssport_logo.jpeg" }
 ];
 
 /* =====================================================================
    2. LISTA DE PRODUCTOS
    =====================================================================
-   - Para una sola foto: usa "imagen": "img/foto.jpeg"
-   - Para varias fotos: agrega "imagenes": ["img/foto1.jpeg", "img/foto2.jpeg"]
+   - Para meter un producto en Extras, pon: marca: "extras"
 */
 const productos = [
     {
@@ -24,7 +24,6 @@ const productos = [
         categoria: "ropa",
         marca: "gymshark",
         imagen: "img/shark.jpeg",
-        // Ejemplo con varias fotos para probar el carrusel en zoom:
         imagenes: [
             "img/shark.jpeg",
             "img/shark_lado.jpeg",
@@ -50,5 +49,36 @@ const productos = [
         categoria: "suplementos",
         marca: "otras",
         imagen: "img/venom.jpeg"
+    },
+    // Ejemplo de un producto dentro de "Extras":
+    {
+        id: 4,
+        nombre: "Ejemplo Producto Extra",
+        categoria: "ropa",
+        marca: "extras",
+        imagen: "img/extra_ejemplo.jpeg",
+        nuevo: false
+    }
+];
+
+/* =====================================================================
+   3. RESEÑAS DE CLIENTES (VISIBLES PARA TODOS)
+   ===================================================================== */
+const resenasIniciales = [
+    {
+        id: 1,
+        nombre: "Carlos M.",
+        calificacion: 10,
+        comentario: "Excelente calidad en la tela, la playera de Gymshark llegó súper rápido y bien empacada.",
+        fecha: "Hace 2 días",
+        imagen: "img/shark.jpeg"
+    },
+    {
+        id: 2,
+        nombre: "Andrea R.",
+        calificacion: 9,
+        comentario: "Todo original y muy buena atención. Volveré a pedir suplementos.",
+        fecha: "Hace 1 semana",
+        imagen: ""
     }
 ];

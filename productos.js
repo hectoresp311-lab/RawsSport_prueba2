@@ -23,6 +23,7 @@ const productos = [
         nombre: "Ónix 5.0 roja Talla M ",
         categoria: "ropa",
         marca: "gymshark",
+        tipo: "playera", // <--- NUEVO
         imagen: "img/shark.jpeg",
         imagenes: [
             "img/shark.jpeg",
@@ -36,6 +37,7 @@ const productos = [
         nombre: "Sephiroth Oversized T-Shirt. Void black Talla M ",
         categoria: "ropa",
         marca: "breathedivinity",
+        tipo: "playera", // <--- NUEVO
         imagen: "img/Sephiroth.jpeg",
         imagenes: [
             "img/Sephiroth.jpeg",
@@ -58,7 +60,258 @@ const productos = [
         marca: "extras",
         imagen: "img/extra_ejemplo.jpeg",
         nuevo: false
-    }
+    },
+    {
+        id: 5,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "pantalon", // <--- NUEVO
+        imagen: "img/PsharkN.jpeg",
+        imagenes: [
+            "img/PsharkN.jpeg",
+            "img/PsharkN2.jpeg",
+            "img/PsharkN3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 6,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "pantalon", // <--- NUEVO
+        imagen: "img/PsharkA.jpeg",
+        imagenes: [
+            "img/PsharkA.jpeg",
+            "img/PsharkA2.jpeg",
+            "img/PsharkA3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 7,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "pantalon", // <--- NUEVO
+        imagen: "img/PsharkLN.jpeg",
+        imagenes: [
+            "img/PsharkLN.jpeg",
+            "img/PsharkLN2.jpeg",
+            "img/PsharkLN3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 8,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "pantalon", // <--- NUEVO
+        imagen: "img/PsharkR.jpeg",
+        imagenes: [
+            "img/PsharkR.jpeg",
+            "img/PsharkR2.jpeg",
+            "img/PsharkR3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 9,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "pantalon", // <--- NUEVO
+        imagen: "img/PsharkSN.jpeg",
+        imagenes: [
+            "img/PsharkSN.jpeg",
+            "img/PsharkSN2.jpeg",
+            "img/PsharkSN3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 10,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "pantalon", // <--- NUEVO
+        imagen: "img/Pshark2N.jpeg",
+        imagenes: [
+            "img/Pshark2N.jpeg",
+            "img/Pshark2N2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 11,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "sudadera", // <--- NUEVO
+        imagen: "img/SsharkN.jpeg",
+        imagenes: [
+            "img/SsharkN.jpeg",
+            "img/SsharkN2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 12,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "playera", // <--- NUEVO
+        imagen: "img/CsharkG.jpeg",
+        imagenes: [
+            "img/CsharkG.jpeg",
+            "img/CsharkG2.jpeg",
+            "img/CsharkG3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 13,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "sudadera", // <--- NUEVO
+        imagen: "img/SsharkA.jpeg",
+        imagenes: [
+            "img/SsharkA.jpeg",
+            "img/SsharkA2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 14,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "playera", // <--- NUEVO
+        imagen: "img/CsharkN.jpeg",
+        imagenes: [
+            "img/CsharkN.jpeg",
+            "img/CsharkN2.jpeg",
+            "img/CsharkN3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 15,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "pantalon", // <--- NUEVO
+        imagen: "img/PsharkG.jpeg",
+        imagenes: [
+            "img/PsharG.jpeg",
+            "img/PsharG2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 16,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "pantalon", // <--- NUEVO
+        imagen: "img/Pshark3N.jpeg",
+        nuevo: false
+    },
+    {
+        id: 17,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "pantalon", // <--- NUEVO
+        imagen: "img/Pshark2A.jpeg",
+        imagenes: [
+            "img/Pshark2A.jpeg",
+            "img/Pshark2A2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 18,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "sudadera", // <--- NUEVO
+        imagen: "img/Sshark2N.jpeg",
+        imagenes: [
+            "img/Sshark2N.jpeg",
+            "img/Sshark2N2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 19,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "sudadera", // <--- NUEVO
+        imagen: "img/SsharkG.jpeg",
+        imagenes: [
+            "img/SsharkG.jpeg",
+            "img/SsharkG2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 20,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "sudadera", // <--- NUEVO
+        imagen: "img/Sshark2G.jpeg",
+        imagenes: [
+            "img/Sshark2G.jpeg",
+            "img/Sshark2G2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 21,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "playera", // <--- NUEVO
+        imagen: "img/Cshark2G.jpeg",
+        imagenes: [
+            "img/Cshark2G.jpeg",
+            "img/Cshark2G2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 22,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "playera", // <--- NUEVO
+        imagen: "img/CsharkR.jpeg",
+        imagenes: [
+            "img/CsharkR.jpeg",
+            "img/CsharkR2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 23,
+        nombre: "",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "playera", // <--- NUEVO
+        imagen: "img/CsharkGA.jpeg",
+        imagenes: [
+            "img/CsharkGA.jpeg",
+            "img/CsharkGA2.jpeg",
+            "img/CsharkGA3.jpeg"
+        ],
+        nuevo: false
+    },
 ];
 
 /* =====================================================================

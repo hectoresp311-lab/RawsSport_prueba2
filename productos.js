@@ -2,13 +2,13 @@
    1. CONFIGURACIÓN DE MARCAS (TARJETAS PRINCIPALES)
    ===================================================================== */
 const marcas = [
-    { id: "gymshark", nombre: "Gymshark", imagen: "img/shark.jpeg" },
-    { id: "youngla", nombre: "YoungLA", imagen: "img/youngla.jpeg" },
-    { id: "breathedivinity", nombre: "Breathedivinity", imagen: "img/Sephiroth.jpeg" },
-    { id: "civil_regime", nombre: "Civil Regime", imagen: "img/civil.jpeg" },
-    { id: "darcsport", nombre: "Darc Sport", imagen: "img/darc.jpeg" },
-    { id: "controlled_insanity", nombre: "Controlled Insanity", imagen: "img/controlled.jpeg" },
-    { id: "berserk", nombre: "Berserk", imagen: "img/berserk.jpeg" }
+    { id: "gymshark", nombre: "Gymshark", imagen: "img/Gymshark_logo.jpeg" },
+    { id: "youngla", nombre: "YoungLA", imagen: "img/Youngla_logo.jpeg" },
+    { id: "breathedivinity", nombre: "Breathedivinity", imagen: "img/Breathedivinity_logo.jpeg" },
+    { id: "civil_regime", nombre: "Civil Regime", imagen: "img/Civilregime_logo.jpeg" },
+    { id: "darcsport", nombre: "Darc Sport", imagen: "img/Darcsport_logo.jpeg" },
+    { id: "controlled_insanity", nombre: "Controlled Insanity", imagen: "img/Kontrolledinsanity_logo.jpeg" },
+    { id: "berserk", nombre: "Berserk", imagen: "img/Berserker_logo.jpeg" }
 ];
 
 /* =====================================================================

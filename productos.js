@@ -415,7 +415,7 @@ const productos = [
         nombre: "Hoddie black Talla L",
         categoria: "ropa",
         marca: "berserk",
-        tipo: "playera",
+        tipo: "sudadera",
         imagen: "img/berserk/Sberserk.jpeg",
         imagenes: [
             "img/berserk/Sberserk.jpeg",

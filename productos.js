@@ -5,9 +5,9 @@ const marcas = [
     { id: "gymshark", nombre: "Gymshark", imagen: "img/Gymshark_logo.jpeg" },
     { id: "youngla", nombre: "YoungLA", imagen: "img/Youngla_logo.jpeg" },
     { id: "breathedivinity", nombre: "Breathedivinity", imagen: "img/Breathedivinity_logo.jpeg" },
-    { id: "civil_regime", nombre: "Civil Regime", imagen: "img/Civilregime_logo.jpeg" },
+    { id: "civil", nombre: "Civil Regime", imagen: "img/Civilregime_logo.jpeg" },
     { id: "darcsport", nombre: "Darc Sport", imagen: "img/Darcsport_logo.jpeg" },
-    { id: "controlled_insanity", nombre: "Controlled Insanity", imagen: "img/Kontrolledinsanity_logo.jpeg" },
+    { id: "control", nombre: "Controlled Insanity", imagen: "img/Kontrolledinsanity_logo.jpeg" },
     { id: "berserk", nombre: "Berserk", imagen: "img/Berserker_logo.jpeg" },
     { id: "extras", nombre: "Extras", imagen: "img/rawssport_logo.jpeg" }
 ];
@@ -20,7 +20,7 @@ const marcas = [
 const productos = [
     {
         id: 1,
-        nombre: "Ónix 5.0 roja Talla M ",
+        nombre: "Ónix 5.0 roja Talla M |Edición Limitada|",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "playera",
@@ -30,7 +30,7 @@ const productos = [
             "img/shark/shark_lado.jpeg",
             "img/shark/shark_espalda.jpeg"
         ],
-        nuevo: true
+        nuevo: false
     },
     {
         id: 2,
@@ -396,8 +396,7 @@ const productos = [
             "img/breathedivinity/Cbreath2NR2.jpeg"
         ],
         nuevo: false
-    }
-    ,
+    },
     {
         id: 31,
         nombre: "Doom Tech Spider-Corpse Venom Texture Short Sleeve Compression",
@@ -410,8 +409,156 @@ const productos = [
             "img/breathedivinity/Cbreath2B2.jpeg"
         ],
         nuevo: false
+    },
+    {
+        id: 32,
+        nombre: "Hoddie black Talla L",
+        categoria: "ropa",
+        marca: "berserk",
+        tipo: "playera",
+        imagen: "img/berserk/Sberserk.jpeg",
+        imagenes: [
+            "img/berserk/Sberserk.jpeg",
+            "img/berserk/Sberserk2.jpeg",
+            "img/berserk/Sberserk3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 33,
+        nombre: "Batman zombie Talla S",
+        categoria: "ropa",
+        marca: "civil",
+        tipo: "playera",
+        imagen: "img/civil/CcivilBat.jpeg",
+        imagenes: [
+            "img/civil/CcivilBat.jpeg",
+            "img/civil/CcivilBat2.jpeg",
+            "img/civil/CcivilBat3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 34,
+        nombre: "Leggend killer oversized Talla S",
+        categoria: "ropa",
+        marca: "civil",
+        tipo: "playera",
+        imagen: "img/civil/CcivilLK.jpeg",
+        imagenes: [
+            "img/civil/CcivilLK.jpeg",
+            "img/civil/CcivilLK2.jpeg",
+            "img/civil/CcivilLK3.jpeg",
+            "img/civil/CcivilLK4.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 35,
+        nombre: "Gorra Dark metal",
+        categoria: "ropa",
+        marca: "civil",
+        tipo: "",
+        imagen: "img/civil/GcivilN.jpeg",
+        imagenes: [
+            "img/civil/GcivilN.jpeg",
+            "img/civil/GcivilN2.jpeg",
+            "img/civil/GcivilN3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 36,
+        nombre: "Inferno pump cover Talla S",
+        categoria: "ropa",
+        marca: "control",
+        tipo: "playera",
+        imagen: "img/control/CcontrolNA.jpeg",
+        imagenes: [
+            "img/control/CcontrolNA.jpeg",
+            "img/control/CcontrolNA2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 37,
+        nombre: "Dusk Lightweight Tee Talla S",
+        categoria: "ropa",
+        marca: "control",
+        tipo: "playera",
+        imagen: "img/control/CcontrolB.jpeg",
+        imagenes: [
+            "img/control/CcontrolB.jpeg",
+            "img/control/CcontrolB2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 38,
+        nombre: "Supercharged Lightweight Talla S",
+        categoria: "ropa",
+        marca: "control",
+        tipo: "playera",
+        imagen: "img/control/Ccontrol2NA.jpeg",
+        imagenes: [
+            "img/control/Ccontrol2NA.jpeg",
+            "img/control/Ccontrol2NA2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 39,
+        nombre: "Three pack Tank smoked (Blanca y Gris) Talla S",
+        categoria: "ropa",
+        marca: "control",
+        tipo: "playera",
+        imagen: "img/control/CcontrolPack.jpeg",
+        imagenes: [
+            "img/control/CcontrolPack.jpeg",
+            "img/control/CcontrolPackB.jpeg",
+            "img/control/CcontrolPackG.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 40,
+        nombre: "Demon slayer Talla M",
+        categoria: "ropa",
+        marca: "darcsport",
+        tipo: "playera",
+        imagen: "img/darc/CdarcDV.jpeg",
+        imagenes: [
+            "img/darc/CdarcDV.jpeg",
+            "img/darc/CdarcDA.jpeg",
+            "img/darc/CdarcDM.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 41,
+        nombre: "Dragon ball Z Talla M",
+        categoria: "ropa",
+        marca: "darcsport",
+        tipo: "playera",
+        imagen: "img/darc/CdarcDB.jpeg",
+        imagenes: [
+            "img/darc/CdarcDB.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 42,
+        nombre: "Dragon ball súper Talla M",
+        categoria: "ropa",
+        marca: "darcsport",
+        tipo: "playera",
+        imagen: "img/darc/Cdarc2DB.jpeg",
+        imagenes: [
+            "img/darc/Cdarc2DB.jpeg",
+            "img/darc/Cdarc2DB2.jpeg"
+        ],
+        nuevo: false
     }
-
 
 ];
 

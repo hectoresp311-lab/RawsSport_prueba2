@@ -23,12 +23,12 @@ const productos = [
         nombre: "Ónix 5.0 roja Talla M ",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "playera", // <--- NUEVO
-        imagen: "img/shark.jpeg",
+        tipo: "playera",
+        imagen: "img/shark/shark.jpeg",
         imagenes: [
-            "img/shark.jpeg",
-            "img/shark_lado.jpeg",
-            "img/shark_espalda.jpeg"
+            "img/shark/shark.jpeg",
+            "img/shark/shark_lado.jpeg",
+            "img/shark/shark_espalda.jpeg"
         ],
         nuevo: true
     },
@@ -37,11 +37,11 @@ const productos = [
         nombre: "Sephiroth Oversized T-Shirt. Void black Talla M ",
         categoria: "ropa",
         marca: "breathedivinity",
-        tipo: "playera", // <--- NUEVO
-        imagen: "img/Sephiroth.jpeg",
+        tipo: "playera",
+        imagen: "img/breathedivinity/Sephiroth.jpeg",
         imagenes: [
-            "img/Sephiroth.jpeg",
-            "img/Sephiroth_espalda.jpeg"
+            "img/breathedivinity/Sephiroth.jpeg",
+            "img/breathedivinity/Sephiroth_espalda.jpeg"
         ],
         nuevo: false
     },
@@ -63,255 +63,356 @@ const productos = [
     },
     {
         id: 5,
-        nombre: "",
+        nombre: "Everyday seamless leggings black",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "pantalon", // <--- NUEVO
-        imagen: "img/PsharkN.jpeg",
+        tipo: "pantalon",
+        imagen: "img/shark/PsharkN.jpeg",
         imagenes: [
-            "img/PsharkN.jpeg",
-            "img/PsharkN2.jpeg",
-            "img/PsharkN3.jpeg"
+            "img/shark/PsharkN.jpeg",
+            "img/shark/PsharkN2.jpeg",
+            "img/shark/PsharkN3.jpeg"
         ],
         nuevo: false
     },
     {
         id: 6,
-        nombre: "",
+        nombre: "Everyday seamless leggings blue",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "pantalon", // <--- NUEVO
-        imagen: "img/PsharkA.jpeg",
+        tipo: "pantalon",
+        imagen: "img/shark/PsharkA.jpeg",
         imagenes: [
-            "img/PsharkA.jpeg",
-            "img/PsharkA2.jpeg",
-            "img/PsharkA3.jpeg"
+            "img/shark/PsharkA.jpeg",
+            "img/shark/PsharkA2.jpeg",
+            "img/shark/PsharkA3.jpeg"
         ],
         nuevo: false
     },
     {
         id: 7,
-        nombre: "",
+        nombre: "Weekend seamless leggings black",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "pantalon", // <--- NUEVO
-        imagen: "img/PsharkLN.jpeg",
+        tipo: "pantalon",
+        imagen: "img/shark/PsharkLN.jpeg",
         imagenes: [
-            "img/PsharkLN.jpeg",
-            "img/PsharkLN2.jpeg",
-            "img/PsharkLN3.jpeg"
+            "img/shark/PsharkLN.jpeg",
+            "img/shark/PsharkLN2.jpeg",
+            "img/shark/Pshark2N2.jpeg",
+            "img/shark/PsharkLN3.jpeg"
         ],
         nuevo: false
     },
     {
         id: 8,
-        nombre: "",
+        nombre: "Poise seamless leggings Purple",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "pantalon", // <--- NUEVO
-        imagen: "img/PsharkR.jpeg",
+        tipo: "pantalon",
+        imagen: "img/shark/PsharkR.jpeg",
         imagenes: [
-            "img/PsharkR.jpeg",
-            "img/PsharkR2.jpeg",
-            "img/PsharkR3.jpeg"
+            "img/shark/PsharkR.jpeg",
+            "img/shark/PsharkR2.jpeg",
+            "img/shark/PsharkR3.jpeg"
         ],
         nuevo: false
     },
     {
         id: 9,
-        nombre: "",
+        nombre: "Whitney short black",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "pantalon", // <--- NUEVO
-        imagen: "img/PsharkSN.jpeg",
+        tipo: "pantalon",
+        imagen: "img/shark/PsharkSN.jpeg",
         imagenes: [
-            "img/PsharkSN.jpeg",
-            "img/PsharkSN2.jpeg",
-            "img/PsharkSN3.jpeg"
-        ],
-        nuevo: false
-    },
-    {
-        id: 10,
-        nombre: "",
-        categoria: "ropa",
-        marca: "gymshark",
-        tipo: "pantalon", // <--- NUEVO
-        imagen: "img/Pshark2N.jpeg",
-        imagenes: [
-            "img/Pshark2N.jpeg",
-            "img/Pshark2N2.jpeg"
+            "img/shark/PsharkSN.jpeg",
+            "img/shark/PsharkSN2.jpeg",
+            "img/shark/PsharkSN3.jpeg"
         ],
         nuevo: false
     },
     {
         id: 11,
-        nombre: "",
+        nombre: "Campus Crest sweatshirt black",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "sudadera", // <--- NUEVO
-        imagen: "img/SsharkN.jpeg",
+        tipo: "sudadera",
+        imagen: "img/shark/SsharkN.jpeg",
         imagenes: [
-            "img/SsharkN.jpeg",
-            "img/SsharkN2.jpeg"
+            "img/shark/SsharkN.jpeg",
+            "img/shark/SsharkN2.jpeg"
         ],
         nuevo: false
     },
     {
         id: 12,
-        nombre: "",
+        nombre: "Power T-shirt gray",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "playera", // <--- NUEVO
-        imagen: "img/CsharkG.jpeg",
+        tipo: "playera",
+        imagen: "img/shark/CsharkG.jpeg",
         imagenes: [
-            "img/CsharkG.jpeg",
-            "img/CsharkG2.jpeg",
-            "img/CsharkG3.jpeg"
+            "img/shark/CsharkG.jpeg",
+            "img/shark/CsharkG2.jpeg",
+            "img/shark/CsharkG3.jpeg"
         ],
         nuevo: false
     },
     {
         id: 13,
-        nombre: "",
+        nombre: "Crest oversized crew blue",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "sudadera", // <--- NUEVO
-        imagen: "img/SsharkA.jpeg",
+        tipo: "sudadera",
+        imagen: "img/shark/SsharkA.jpeg",
         imagenes: [
-            "img/SsharkA.jpeg",
-            "img/SsharkA2.jpeg"
+            "img/shark/SsharkA.jpeg",
+            "img/shark/SsharkA2.jpeg"
         ],
         nuevo: false
     },
     {
         id: 14,
-        nombre: "",
+        nombre: "Power washed oversized boxy T-shirt",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "playera", // <--- NUEVO
-        imagen: "img/CsharkN.jpeg",
+        tipo: "playera",
+        imagen: "img/shark/CsharkN.jpeg",
         imagenes: [
-            "img/CsharkN.jpeg",
-            "img/CsharkN2.jpeg",
-            "img/CsharkN3.jpeg"
+            "img/shark/CsharkN.jpeg",
+            "img/shark/CsharkN2.jpeg",
+            "img/shark/CsharkN3.jpeg"
         ],
         nuevo: false
     },
     {
         id: 15,
-        nombre: "",
+        nombre: "Crest oversized jogger grey",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "pantalon", // <--- NUEVO
-        imagen: "img/PsharkG.jpeg",
+        tipo: "pantalon",
+        imagen: "img/shark/PsharkG.jpeg",
         imagenes: [
-            "img/PsharG.jpeg",
-            "img/PsharG2.jpeg"
+            "img/shark/PsharkG.jpeg",
+            "img/shark/PsharkG2.jpeg"
         ],
         nuevo: false
     },
     {
         id: 16,
-        nombre: "",
+        nombre: "Crest oversized jogger black",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "pantalon", // <--- NUEVO
-        imagen: "img/Pshark3N.jpeg",
+        tipo: "pantalon",
+        imagen: "img/shark/Pshark3N.jpeg",
         nuevo: false
     },
     {
         id: 17,
-        nombre: "",
+        nombre: "Crest oversized jogger blue",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "pantalon", // <--- NUEVO
-        imagen: "img/Pshark2A.jpeg",
+        tipo: "pantalon",
+        imagen: "img/shark/Pshark2A.jpeg",
         imagenes: [
-            "img/Pshark2A.jpeg",
-            "img/Pshark2A2.jpeg"
+            "img/shark/Pshark2A.jpeg",
+            "img/shark/Pshark2A2.jpeg"
         ],
         nuevo: false
     },
     {
         id: 18,
-        nombre: "",
+        nombre: "Crest oversized zip up hoddie black",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "sudadera", // <--- NUEVO
-        imagen: "img/Sshark2N.jpeg",
+        tipo: "sudadera",
+        imagen: "img/shark/Sshark2N.jpeg",
         imagenes: [
-            "img/Sshark2N.jpeg",
-            "img/Sshark2N2.jpeg"
+            "img/shark/Sshark2N.jpeg",
+            "img/shark/Sshark2N2.jpeg"
         ],
         nuevo: false
     },
     {
         id: 19,
-        nombre: "",
+        nombre: "Campus crest sweatshirt grey",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "sudadera", // <--- NUEVO
-        imagen: "img/SsharkG.jpeg",
+        tipo: "sudadera",
+        imagen: "img/shark/SsharkG.jpeg",
         imagenes: [
-            "img/SsharkG.jpeg",
-            "img/SsharkG2.jpeg"
+            "img/shark/SsharkG.jpeg",
+            "img/shark/SsharkG2.jpeg"
         ],
         nuevo: false
     },
     {
         id: 20,
-        nombre: "",
+        nombre: "Crest hoddie ligth grey marl",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "sudadera", // <--- NUEVO
-        imagen: "img/Sshark2G.jpeg",
+        tipo: "sudadera",
+        imagen: "img/shark/Sshark2G.jpeg",
         imagenes: [
-            "img/Sshark2G.jpeg",
-            "img/Sshark2G2.jpeg"
+            "img/shark/Sshark2G.jpeg",
+            "img/shark/Sshark2G2.jpeg"
         ],
         nuevo: false
     },
     {
         id: 21,
-        nombre: "",
+        nombre: "Shadow seamless T-shirt grey",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "playera", // <--- NUEVO
-        imagen: "img/Cshark2G.jpeg",
+        tipo: "playera",
+        imagen: "img/shark/Cshark2G.jpeg",
         imagenes: [
-            "img/Cshark2G.jpeg",
-            "img/Cshark2G2.jpeg"
+            "img/shark/Cshark2G.jpeg",
+            "img/shark/Cshark2G2.jpeg"
         ],
         nuevo: false
     },
     {
         id: 22,
-        nombre: "",
+        nombre: "Shadow seamless T-shirt red",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "playera", // <--- NUEVO
-        imagen: "img/CsharkR.jpeg",
+        tipo: "playera",
+        imagen: "img/shark/CsharkR.jpeg",
         imagenes: [
-            "img/CsharkR.jpeg",
-            "img/CsharkR2.jpeg"
+            "img/shark/CsharkR.jpeg",
+            "img/shark/CsharkR2.jpeg"
         ],
         nuevo: false
     },
     {
         id: 23,
-        nombre: "",
+        nombre: "Ónix 5.0 Manga Larga |Edición Limitada|",
         categoria: "ropa",
         marca: "gymshark",
-        tipo: "playera", // <--- NUEVO
-        imagen: "img/CsharkGA.jpeg",
+        tipo: "playera",
+        imagen: "img/shark/CsharkGA.jpeg",
         imagenes: [
-            "img/CsharkGA.jpeg",
-            "img/CsharkGA2.jpeg",
-            "img/CsharkGA3.jpeg"
+            "img/shark/CsharkGA.jpeg",
+            "img/shark/CsharkGA2.jpeg",
+            "img/shark/CsharkGA3.jpeg"
         ],
         nuevo: false
     },
+    {
+        id: 24,
+        nombre: "Tarnished uncuffed luxury cargo [vintage ver1]",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "pantalon",
+        imagen: "img/breathedivinity/PbreathG.jpeg",
+        imagenes: [
+            "img/breathedivinity/PbreathG.jpeg",
+            "img/breathedivinity/PbreathG2.jpeg",
+            "img/breathedivinity/PbreathG3.jpeg",
+            "img/breathedivinity/PbreathG4.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 25,
+        nombre: "Tarnished uncuffed luxury cargos [void black]",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "pantalon",
+        imagen: "img/breathedivinity/PbreathN.jpeg",
+        imagenes: [
+            "img/breathedivinity/PbreathN.jpeg",
+            "img/breathedivinity/PbreathN2.jpeg",
+            "img/breathedivinity/PbreathN3.jpeg",
+            "img/breathedivinity/PbreathN4.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 26,
+        nombre: "Tarnished uncuffed luxury cargo [vintage ver2]",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "pantalon",
+        imagen: "img/breathedivinity/Pbreath2G.jpeg",
+        imagenes: [
+            "img/breathedivinity/Pbreath2G.jpeg",
+            "img/breathedivinity/Pbreath2G2.jpeg",
+            "img/breathedivinity/Pbreath2G3.jpeg",
+            "img/breathedivinity/Pbreath2G4.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 27,
+        nombre: "Sephiroth oversized T-shirt [nigthmare]",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "playera",
+        imagen: "img/breathedivinity/CbreathNR.jpeg",
+        imagenes: [
+            "img/breathedivinity/CbreathNR.jpeg",
+            "img/breathedivinity/CbreathNR2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 28,
+        nombre: "Sephiroth oversized T-shirt [Blood metal]",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "playera",
+        imagen: "img/breathedivinity/CbreathN.jpeg",
+        imagenes: [
+            "img/breathedivinity/CbreathN.jpeg",
+            "img/breathedivinity/CbreathN2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 29,
+        nombre: "Void tech Venom texture short-sleeve compression [Divine white]",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "playera",
+        imagen: "img/breathedivinity/CbreathB.jpeg",
+        imagenes: [
+            "img/breathedivinity/CbreathB.jpeg",
+            "img/breathedivinity/CbreathB2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 30,
+        nombre: "Void tech Arachnid Venom texture SS compression [nightmare]",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "playera",
+        imagen: "img/breathedivinity/Cbreath2NR.jpeg",
+        imagenes: [
+            "img/breathedivinity/Cbreath2NR.jpeg",
+            "img/breathedivinity/Cbreath2NR2.jpeg"
+        ],
+        nuevo: false
+    }
+    ,
+    {
+        id: 31,
+        nombre: "Doom Tech Spider-Corpse Venom Texture Short Sleeve Compression",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "playera",
+        imagen: "img/breathedivinity/Cbreath2B.jpeg",
+        imagenes: [
+            "img/breathedivinity/Cbreath2B.jpeg",
+            "img/breathedivinity/Cbreath2B2.jpeg"
+        ],
+        nuevo: false
+    }
+
+
 ];
 
 /* =====================================================================
@@ -324,7 +425,7 @@ const resenasIniciales = [
         calificacion: 10,
         comentario: "Excelente calidad en la tela, la playera de Gymshark llegó súper rápido y bien empacada.",
         fecha: "Hace 2 días",
-        imagen: "img/shark.jpeg"
+        imagen: "img/shark/shark.jpeg"
     },
     {
         id: 2,

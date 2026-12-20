@@ -212,7 +212,7 @@
                     Pide tus prendas aquí
                 </h2>
                 <p class="text-xs sm:text-sm text-beige-apagado mt-0.5">
-                    Envia DM en Instagram con la captura de tu producto.
+                    Envíanos DM en Instagram con la captura de tu producto.
                 </p>
             </div>
             <a href="https://www.instagram.com/raws.sport?lqvp=NDQzbDNtenZiNW5x" 
@@ -438,12 +438,27 @@
         function filtrarTipoPrenda(tipo) {
             actualizarBotonesTipo(tipo);
 
+            // Orden exacto en "Todas": 1 = playeras, 2 = pantalones, 3 = sudaderas
+            const ordenTipos = {
+                'playera': 1,
+                'pantalon': 2,
+                'sudadera': 3
+            };
+
             const prendasDeMarca = productos.filter(item => {
                 const mismaMarca = item.marca && item.marca.toLowerCase() === marcaActivaId;
                 if (!mismaMarca) return false;
                 if (tipo === 'todas') return true;
                 return item.tipo && item.tipo.toLowerCase() === tipo;
             });
+
+            if (tipo === 'todas') {
+                prendasDeMarca.sort((a, b) => {
+                    const prioridadA = ordenTipos[(a.tipo || '').toLowerCase()] || 4;
+                    const prioridadB = ordenTipos[(b.tipo || '').toLowerCase()] || 4;
+                    return prioridadA - prioridadB;
+                });
+            }
 
             renderizarProductos(prendasDeMarca);
         }

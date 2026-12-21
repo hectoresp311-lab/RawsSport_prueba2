@@ -147,7 +147,7 @@ const productos = [
     },
     {
         id: 12,
-        nombre: "Power T-shirt gray",
+        nombre: "Power T-shirt gray Talla M y L",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "playera",
@@ -161,7 +161,7 @@ const productos = [
     },
     {
         id: 13,
-        nombre: "Crest oversized crew blue",
+        nombre: "Crest oversized crew blue Talla M y L",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "sudadera",
@@ -174,7 +174,7 @@ const productos = [
     },
     {
         id: 14,
-        nombre: "Power washed oversized boxy T-shirt",
+        nombre: "Power washed oversized boxy T-shirt Talla M y L",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "playera",

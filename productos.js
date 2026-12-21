@@ -63,7 +63,7 @@ const productos = [
     },
     {
         id: 5,
-        nombre: "Everyday seamless leggings black",
+        nombre: "Everyday seamless leggings black Talla S y M",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
@@ -77,7 +77,7 @@ const productos = [
     },
     {
         id: 6,
-        nombre: "Everyday seamless leggings blue",
+        nombre: "Everyday seamless leggings blue Talla S y M",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
@@ -91,7 +91,7 @@ const productos = [
     },
     {
         id: 7,
-        nombre: "Weekend seamless leggings black",
+        nombre: "Weekend seamless leggings black Talla S y M",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
@@ -106,7 +106,7 @@ const productos = [
     },
     {
         id: 8,
-        nombre: "Poise seamless leggings Purple",
+        nombre: "Poise seamless leggings Purple Talla S y M",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
@@ -120,7 +120,7 @@ const productos = [
     },
     {
         id: 9,
-        nombre: "Whitney short black",
+        nombre: "Whitney short black Talla S",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
@@ -134,7 +134,7 @@ const productos = [
     },
     {
         id: 11,
-        nombre: "Campus Crest sweatshirt black",
+        nombre: "Campus Crest sweatshirt black Talla L",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "sudadera",
@@ -188,7 +188,7 @@ const productos = [
     },
     {
         id: 15,
-        nombre: "Crest oversized jogger grey",
+        nombre: "Crest oversized jogger grey Talla M y L",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
@@ -201,7 +201,7 @@ const productos = [
     },
     {
         id: 16,
-        nombre: "Crest oversized jogger black",
+        nombre: "Crest oversized jogger black Talla M",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
@@ -210,7 +210,7 @@ const productos = [
     },
     {
         id: 17,
-        nombre: "Crest oversized jogger blue",
+        nombre: "Crest oversized jogger blue Talla M y L",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
@@ -223,7 +223,7 @@ const productos = [
     },
     {
         id: 18,
-        nombre: "Crest oversized zip up hoddie black",
+        nombre: "Crest oversized zip up hoddie black  Talla M",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "sudadera",
@@ -236,7 +236,7 @@ const productos = [
     },
     {
         id: 19,
-        nombre: "Campus crest sweatshirt grey",
+        nombre: "Campus crest sweatshirt grey Talla M y L",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "sudadera",
@@ -249,7 +249,7 @@ const productos = [
     },
     {
         id: 20,
-        nombre: "Crest hoddie ligth grey marl",
+        nombre: "Crest hoddie ligth grey marl Talla M y L",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "sudadera",
@@ -262,7 +262,7 @@ const productos = [
     },
     {
         id: 21,
-        nombre: "Shadow seamless T-shirt grey",
+        nombre: "Shadow seamless T-shirt grey Talla M y L",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "playera",
@@ -275,7 +275,7 @@ const productos = [
     },
     {
         id: 22,
-        nombre: "Shadow seamless T-shirt red",
+        nombre: "Shadow seamless T-shirt red Talla M",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "playera",
@@ -288,7 +288,7 @@ const productos = [
     },
     {
         id: 23,
-        nombre: "Ónix 5.0 Manga Larga |Edición Limitada|",
+        nombre: "Ónix 5.0 Manga Larga Talla M |Edición Limitada|",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "playera",
@@ -302,7 +302,7 @@ const productos = [
     },
     {
         id: 24,
-        nombre: "Tarnished uncuffed luxury cargo [vintage ver1]",
+        nombre: "Tarnished uncuffed luxury cargo [vintage ver1] Talla M",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "pantalon",
@@ -317,7 +317,7 @@ const productos = [
     },
     {
         id: 25,
-        nombre: "Tarnished uncuffed luxury cargos [void black]",
+        nombre: "Tarnished uncuffed luxury cargos [void black] Talla M y S",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "pantalon",
@@ -332,7 +332,7 @@ const productos = [
     },
     {
         id: 26,
-        nombre: "Tarnished uncuffed luxury cargo [vintage ver2]",
+        nombre: "Tarnished uncuffed luxury cargo [vintage ver2] Talla S",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "pantalon",
@@ -347,7 +347,7 @@ const productos = [
     },
     {
         id: 27,
-        nombre: "Sephiroth oversized T-shirt [nigthmare]",
+        nombre: "Sephiroth oversized T-shirt [nigthmare] Talla M y L",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "playera",
@@ -360,7 +360,7 @@ const productos = [
     },
     {
         id: 28,
-        nombre: "Sephiroth oversized T-shirt [Blood metal]",
+        nombre: "Sephiroth oversized T-shirt [Blood metal] Talla M y L",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "playera",
@@ -373,7 +373,7 @@ const productos = [
     },
     {
         id: 29,
-        nombre: "Void tech Venom texture short-sleeve compression [Divine white]",
+        nombre: "Void tech Venom texture short-sleeve compression [Divine white] Talla S,M,L",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "playera",
@@ -386,7 +386,7 @@ const productos = [
     },
     {
         id: 30,
-        nombre: "Void tech Arachnid Venom texture SS compression [nightmare]",
+        nombre: "Void tech Arachnid Venom texture SS compression [nightmare] Talla L (Ultima pieza)",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "playera",
@@ -399,7 +399,7 @@ const productos = [
     },
     {
         id: 31,
-        nombre: "Doom Tech Spider-Corpse Venom Texture Short Sleeve Compression",
+        nombre: "Doom Tech Spider-Corpse Venom Texture Short Sleeve Compression Talla M",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "playera",
@@ -560,26 +560,4 @@ const productos = [
         nuevo: false
     }
 
-];
-
-/* =====================================================================
-   3. RESEÑAS DE CLIENTES (VISIBLES PARA TODOS)
-   ===================================================================== */
-const resenasIniciales = [
-    {
-        id: 1,
-        nombre: "Carlos M.",
-        calificacion: 10,
-        comentario: "Excelente calidad en la tela, la playera de Gymshark llegó súper rápido y bien empacada.",
-        fecha: "Hace 2 días",
-        imagen: "img/shark/shark.jpeg"
-    },
-    {
-        id: 2,
-        nombre: "Andrea R.",
-        calificacion: 9,
-        comentario: "Todo original y muy buena atención. Volveré a pedir suplementos.",
-        fecha: "Hace 1 semana",
-        imagen: ""
-    }
 ];

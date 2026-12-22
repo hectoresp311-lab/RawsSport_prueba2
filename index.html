@@ -294,7 +294,7 @@
             </nav>
         </div>
 
-        <!-- Cuadrícula de Marcas, Productos o Reseñas -->
+        <!-- Cuadrícula de Marcas, Portada de Suplementos, Productos o Reseñas -->
         <section id="grid-catalogo" 
                  aria-label="Catálogo"
                  class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -342,13 +342,26 @@
     </div>
 
     <!-- ARCHIVO EXTERNO DE MARCAS Y PRODUCTOS -->
-    <script src="productos.js?v=6"></script>
+    <script src="productos.js?v=10"></script>
 
-    <!-- LÓGICA DE NAVEGACIÓN, SUB-FILTROS, ZOOM Y RESEÑAS -->
+    <!-- LÓGICA DE NAVEGACIÓN, PORTADAS, SUB-FILTROS, ZOOM Y RESEÑAS -->
     <script>
         let imagenesZoomActuales = [];
         let indiceZoomActual = 0;
         let marcaActivaId = '';
+
+        // Imagen de portada única para la sección de Suplementos (en formato .jpeg)
+        const IMAGEN_PORTADA_SUPLEMENTOS = 'img/portada-suplementos.jpeg';
+
+        const nombresSuplementos = {
+            'todos': 'Suplementos',
+            'bebidas': 'Bebidas',
+            'proteinas': 'Proteínas',
+            'creatina': 'Creatina',
+            'cafeina': 'Cafeína',
+            'pre-entrenos': 'Pre-Entrenos',
+            'glicerol': 'Glicerol'
+        };
 
         window.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
@@ -412,11 +425,22 @@
                 .trim();
         }
 
+        function coincideTipoSuplemento(tipoItem, filtro) {
+            const t = normalizarTexto(tipoItem);
+            if (filtro === 'bebidas') return t === 'bebida' || t === 'bebidas';
+            if (filtro === 'proteinas') return t === 'proteina' || t === 'proteinas';
+            if (filtro === 'creatina') return t === 'creatina' || t === 'creatinas';
+            if (filtro === 'cafeina') return t === 'cafeina';
+            if (filtro === 'pre-entrenos') {
+                return t === 'pre-entreno' || t === 'pre-entrenos' || t === 'pre entreno' || t === 'pre entrenos' || t === 'preentreno' || t === 'preentrenos';
+            }
+            if (filtro === 'glicerol') return t === 'glicerol';
+            return t === filtro;
+        }
+
         function cambiarSeccion(seccion) {
             actualizarBotonesHeader(seccion);
             const encabezado = document.getElementById('encabezado-vista');
-            const titulo = document.getElementById('titulo-marca-activa');
-            const btnVolver = document.getElementById('btn-volver-marcas');
             const navTipos = document.getElementById('nav-filtro-tipos');
             const navSuplementos = document.getElementById('nav-filtro-suplementos');
 
@@ -427,13 +451,11 @@
                 marcaActivaId = '';
                 mostrarMarcas();
             } else if (seccion === 'suplementos') {
-                marcaActivaId = '';
-                titulo.textContent = 'Suplementos';
-                btnVolver.classList.add('hidden');
+                encabezado.classList.add('hidden');
                 navTipos.classList.add('hidden');
-                navSuplementos.classList.remove('hidden');
-                encabezado.classList.remove('hidden');
-                filtrarTipoSuplemento('todos');
+                navSuplementos.classList.add('hidden');
+                marcaActivaId = '';
+                mostrarPortadaSuplementos();
             } else if (seccion === 'nuevo') {
                 encabezado.classList.add('hidden');
                 navTipos.classList.add('hidden');
@@ -449,7 +471,7 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        /* 1. Dibuja las tarjetas de cada marca */
+        /* 1. Dibuja las portadas de cada marca */
         function mostrarMarcas() {
             const contenedor = document.getElementById('grid-catalogo');
             if (typeof marcas === 'undefined') return;
@@ -489,6 +511,37 @@
             });
         }
 
+        /* 1.5 Dibuja la portada única de Suplementos (estilo tarjeta de marca) */
+        function mostrarPortadaSuplementos() {
+            const contenedor = document.getElementById('grid-catalogo');
+            const cantidad = productos.filter(p => normalizarTexto(p.categoria) === 'suplementos').length;
+
+            contenedor.innerHTML = `
+                <article onclick="abrirTodosSuplementos()" 
+                         class="tarjeta-producto rounded-2xl overflow-hidden flex flex-col cursor-pointer animar-filtrado group">
+                    
+                    <div class="relative aspect-[4/5] w-full overflow-hidden bg-negro-elevado">
+                        <img src="${IMAGEN_PORTADA_SUPLEMENTOS}" 
+                             alt="Suplementos"
+                             loading="lazy"
+                             onerror="this.src='https://placehold.co/600x750/141414/E6DCC8?text=Suplementos'"
+                             class="imagen-producto w-full h-full object-cover object-center">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+                        
+                        <div class="absolute inset-x-0 bottom-0 p-6 text-center">
+                            <h2 class="font-serif text-xl sm:text-2xl font-bold uppercase tracking-widest text-beige-crema group-hover:text-beige-arena transition-colors">
+                                Suplementos
+                            </h2>
+                            <p class="mt-1.5 text-xs uppercase tracking-widest text-beige-apagado">
+                                ${cantidad} ${cantidad === 1 ? 'producto' : 'productos'}
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
         /* 2. Abre los productos de una marca específica */
         function abrirMarca(idMarca, nombreMarca) {
             actualizarBotonesHeader('');
@@ -501,6 +554,8 @@
             const navSuplementos = document.getElementById('nav-filtro-suplementos');
             
             titulo.textContent = nombreMarca;
+            btnVolver.textContent = '← Volver a marcas';
+            btnVolver.setAttribute('onclick', "cambiarSeccion('marcas')");
             btnVolver.classList.remove('hidden');
             navSuplementos.classList.add('hidden');
             encabezado.classList.remove('hidden');
@@ -513,6 +568,29 @@
             }
 
             filtrarTipoPrenda('todas');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* 2.1 Abre todos los suplementos junto con las subdivisiones */
+        function abrirTodosSuplementos() {
+            actualizarBotonesHeader('suplementos');
+            marcaActivaId = '';
+
+            const encabezado = document.getElementById('encabezado-vista');
+            const titulo = document.getElementById('titulo-marca-activa');
+            const btnVolver = document.getElementById('btn-volver-marcas');
+            const navTipos = document.getElementById('nav-filtro-tipos');
+            const navSuplementos = document.getElementById('nav-filtro-suplementos');
+
+            titulo.textContent = 'Suplementos';
+            btnVolver.textContent = '← Volver a suplementos';
+            btnVolver.setAttribute('onclick', "cambiarSeccion('suplementos')");
+            btnVolver.classList.remove('hidden');
+            navTipos.classList.add('hidden');
+            navSuplementos.classList.remove('hidden');
+            encabezado.classList.remove('hidden');
+
+            filtrarTipoSuplemento('todos');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -555,6 +633,9 @@
         function filtrarTipoSuplemento(tipo) {
             actualizarBotonesSuplemento(tipo);
 
+            const titulo = document.getElementById('titulo-marca-activa');
+            titulo.textContent = nombresSuplementos[tipo] || 'Suplementos';
+
             // Orden exacto en "Todos": 1 = bebidas, 2 = proteinas, 3 = creatina, 4 = cafeina, 5 = pre-entrenos, 6 = glicerol
             function obtenerPrioridadSuplemento(tipoTexto) {
                 const t = normalizarTexto(tipoTexto);
@@ -564,23 +645,13 @@
                 if (t === 'cafeina') return 4;
                 if (t === 'pre-entreno' || t === 'pre-entrenos' || t === 'pre entreno' || t === 'pre entrenos' || t === 'preentreno' || t === 'preentrenos') return 5;
                 if (t === 'glicerol') return 6;
-                return 7; // Cualquier otro al final
+                return 7;
             }
 
             const suplementosFiltrados = productos.filter(item => {
                 if (normalizarTexto(item.categoria) !== 'suplementos') return false;
                 if (tipo === 'todos') return true;
-
-                const t = normalizarTexto(item.tipo);
-                if (tipo === 'bebidas') return t === 'bebida' || t === 'bebidas';
-                if (tipo === 'proteinas') return t === 'proteina' || t === 'proteinas';
-                if (tipo === 'creatina') return t === 'creatina' || t === 'creatinas';
-                if (tipo === 'cafeina') return t === 'cafeina';
-                if (tipo === 'pre-entrenos') {
-                    return t === 'pre-entreno' || t === 'pre-entrenos' || t === 'pre entreno' || t === 'pre entrenos' || t === 'preentreno' || t === 'preentrenos';
-                }
-                if (tipo === 'glicerol') return t === 'glicerol';
-                return t === tipo;
+                return coincideTipoSuplemento(item.tipo, tipo);
             });
 
             if (tipo === 'todos') {
@@ -626,7 +697,6 @@
                        </span>`
                     : '';
 
-                // Un solo cartel: "Talla: M" o "Tallas: S, M, L"
                 let bloqueTallas = '';
                 if (Array.isArray(producto.tallas) && producto.tallas.length > 0) {
                     const etiqueta = producto.tallas.length === 1 ? 'Talla' : 'Tallas';

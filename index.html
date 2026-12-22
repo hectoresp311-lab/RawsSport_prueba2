@@ -226,10 +226,10 @@
             </a>
         </div>
 
-        <!-- Encabezado dinámico (botón volver, nombre de marca y sub-filtros de prenda) -->
+        <!-- Encabezado dinámico (para Marcas y Suplementos) -->
         <div id="encabezado-vista" class="mb-8 hidden flex flex-col gap-5 border-b border-beige-arena/15 pb-5">
             <div class="flex items-center justify-between gap-4">
-                <button onclick="cambiarSeccion('marcas')" 
+                <button id="btn-volver-marcas" onclick="cambiarSeccion('marcas')" 
                         class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-negro-elevado text-beige-arena border border-beige-arena/30 hover:border-beige-arena transition-all cursor-pointer">
                     ← Volver a marcas
                 </button>
@@ -237,8 +237,8 @@
                 </h2>
             </div>
 
-            <!-- Sub-filtros: Todas / Playeras / Sudaderas / Pantalones / Otros (se ocultan en "Extras") -->
-            <nav id="nav-filtro-tipos" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Filtro por tipo de prenda">
+            <!-- Sub-filtros de Ropa (se ocultan en "Extras" y en "Suplementos") -->
+            <nav id="nav-filtro-tipos" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Filtro por tipo de prenda">
                 <button onclick="filtrarTipoPrenda('todas')" data-filtro-tipo="todas"
                         class="btn-tipo shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-beige-arena text-negro-puro cursor-pointer">
                     Todas
@@ -258,6 +258,38 @@
                 <button onclick="filtrarTipoPrenda('otros')" data-filtro-tipo="otros"
                         class="btn-tipo shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-transparent text-beige-arena border border-beige-arena/30 hover:border-beige-arena cursor-pointer">
                     Otros
+                </button>
+            </nav>
+
+            <!-- Sub-filtros de Suplementos -->
+            <nav id="nav-filtro-suplementos" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Filtro por tipo de suplemento">
+                <button onclick="filtrarTipoSuplemento('todos')" data-filtro-sup="todos"
+                        class="btn-sup shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-beige-arena text-negro-puro cursor-pointer">
+                    Todos
+                </button>
+                <button onclick="filtrarTipoSuplemento('bebidas')" data-filtro-sup="bebidas"
+                        class="btn-sup shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-transparent text-beige-arena border border-beige-arena/30 hover:border-beige-arena cursor-pointer">
+                    Bebidas
+                </button>
+                <button onclick="filtrarTipoSuplemento('proteinas')" data-filtro-sup="proteinas"
+                        class="btn-sup shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-transparent text-beige-arena border border-beige-arena/30 hover:border-beige-arena cursor-pointer">
+                    Proteínas
+                </button>
+                <button onclick="filtrarTipoSuplemento('creatina')" data-filtro-sup="creatina"
+                        class="btn-sup shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-transparent text-beige-arena border border-beige-arena/30 hover:border-beige-arena cursor-pointer">
+                    Creatina
+                </button>
+                <button onclick="filtrarTipoSuplemento('cafeina')" data-filtro-sup="cafeina"
+                        class="btn-sup shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-transparent text-beige-arena border border-beige-arena/30 hover:border-beige-arena cursor-pointer">
+                    Cafeína
+                </button>
+                <button onclick="filtrarTipoSuplemento('pre-entrenos')" data-filtro-sup="pre-entrenos"
+                        class="btn-sup shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-transparent text-beige-arena border border-beige-arena/30 hover:border-beige-arena cursor-pointer">
+                    Pre-Entrenos
+                </button>
+                <button onclick="filtrarTipoSuplemento('glicerol')" data-filtro-sup="glicerol"
+                        class="btn-sup shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-transparent text-beige-arena border border-beige-arena/30 hover:border-beige-arena cursor-pointer">
+                    Glicerol
                 </button>
             </nav>
         </div>
@@ -360,24 +392,58 @@
             });
         }
 
+        function actualizarBotonesSuplemento(activo) {
+            document.querySelectorAll('.btn-sup').forEach(boton => {
+                const esActivo = boton.getAttribute('data-filtro-sup') === activo;
+                if (esActivo) {
+                    boton.className = 'btn-sup shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-beige-arena text-negro-puro cursor-pointer';
+                } else {
+                    boton.className = 'btn-sup shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-transparent text-beige-arena border border-beige-arena/30 hover:border-beige-arena cursor-pointer';
+                }
+            });
+        }
+
+        function normalizarTexto(texto) {
+            return (texto || '')
+                .toString()
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim();
+        }
+
         function cambiarSeccion(seccion) {
             actualizarBotonesHeader(seccion);
             const encabezado = document.getElementById('encabezado-vista');
+            const titulo = document.getElementById('titulo-marca-activa');
+            const btnVolver = document.getElementById('btn-volver-marcas');
+            const navTipos = document.getElementById('nav-filtro-tipos');
+            const navSuplementos = document.getElementById('nav-filtro-suplementos');
 
             if (seccion === 'marcas') {
                 encabezado.classList.add('hidden');
+                navTipos.classList.add('hidden');
+                navSuplementos.classList.add('hidden');
                 marcaActivaId = '';
                 mostrarMarcas();
             } else if (seccion === 'suplementos') {
-                encabezado.classList.add('hidden');
-                const suplementos = productos.filter(item => item.categoria === 'suplementos');
-                renderizarProductos(suplementos);
+                marcaActivaId = '';
+                titulo.textContent = 'Suplementos';
+                btnVolver.classList.add('hidden');
+                navTipos.classList.add('hidden');
+                navSuplementos.classList.remove('hidden');
+                encabezado.classList.remove('hidden');
+                filtrarTipoSuplemento('todos');
             } else if (seccion === 'nuevo') {
                 encabezado.classList.add('hidden');
+                navTipos.classList.add('hidden');
+                navSuplementos.classList.add('hidden');
                 const nuevos = productos.filter(item => item.nuevo === true);
                 renderizarProductos(nuevos);
             } else if (seccion === 'resenas') {
                 encabezado.classList.add('hidden');
+                navTipos.classList.add('hidden');
+                navSuplementos.classList.add('hidden');
                 mostrarSeccionResenas();
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -430,9 +496,13 @@
             
             const encabezado = document.getElementById('encabezado-vista');
             const titulo = document.getElementById('titulo-marca-activa');
+            const btnVolver = document.getElementById('btn-volver-marcas');
             const navTipos = document.getElementById('nav-filtro-tipos');
+            const navSuplementos = document.getElementById('nav-filtro-suplementos');
             
             titulo.textContent = nombreMarca;
+            btnVolver.classList.remove('hidden');
+            navSuplementos.classList.add('hidden');
             encabezado.classList.remove('hidden');
 
             // Oculta los sub-filtros únicamente en "Extras"
@@ -479,6 +549,47 @@
             }
 
             renderizarProductos(prendasDeMarca);
+        }
+
+        /* 2.6 Filtra y ordena por tipo de suplemento */
+        function filtrarTipoSuplemento(tipo) {
+            actualizarBotonesSuplemento(tipo);
+
+            // Orden exacto en "Todos": 1 = bebidas, 2 = proteinas, 3 = creatina, 4 = cafeina, 5 = pre-entrenos, 6 = glicerol
+            function obtenerPrioridadSuplemento(tipoTexto) {
+                const t = normalizarTexto(tipoTexto);
+                if (t === 'bebida' || t === 'bebidas') return 1;
+                if (t === 'proteina' || t === 'proteinas') return 2;
+                if (t === 'creatina' || t === 'creatinas') return 3;
+                if (t === 'cafeina') return 4;
+                if (t === 'pre-entreno' || t === 'pre-entrenos' || t === 'pre entreno' || t === 'pre entrenos' || t === 'preentreno' || t === 'preentrenos') return 5;
+                if (t === 'glicerol') return 6;
+                return 7; // Cualquier otro al final
+            }
+
+            const suplementosFiltrados = productos.filter(item => {
+                if (normalizarTexto(item.categoria) !== 'suplementos') return false;
+                if (tipo === 'todos') return true;
+
+                const t = normalizarTexto(item.tipo);
+                if (tipo === 'bebidas') return t === 'bebida' || t === 'bebidas';
+                if (tipo === 'proteinas') return t === 'proteina' || t === 'proteinas';
+                if (tipo === 'creatina') return t === 'creatina' || t === 'creatinas';
+                if (tipo === 'cafeina') return t === 'cafeina';
+                if (tipo === 'pre-entrenos') {
+                    return t === 'pre-entreno' || t === 'pre-entrenos' || t === 'pre entreno' || t === 'pre entrenos' || t === 'preentreno' || t === 'preentrenos';
+                }
+                if (tipo === 'glicerol') return t === 'glicerol';
+                return t === tipo;
+            });
+
+            if (tipo === 'todos') {
+                suplementosFiltrados.sort((a, b) => {
+                    return obtenerPrioridadSuplemento(a.tipo) - obtenerPrioridadSuplemento(b.tipo);
+                });
+            }
+
+            renderizarProductos(suplementosFiltrados);
         }
 
         /* 3. Dibuja las tarjetas de productos */

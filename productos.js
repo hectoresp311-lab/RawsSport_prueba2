@@ -49,13 +49,6 @@ const productos = [
         nuevo: false
     },
     {
-        id: 3,
-        nombre: "Venom Infierno",
-        categoria: "suplementos",
-        marca: "otras",
-        imagen: "img/venom.jpeg"
-    },
-    {
         id: 5,
         nombre: "Everyday seamless leggings black",
         categoria: "ropa",
@@ -602,7 +595,7 @@ const productos = [
             "img/shark/CsharkAN2.jpeg",
             "img/shark/CsharkAN3.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 44,
@@ -617,7 +610,7 @@ const productos = [
             "img/shark/CsharkRN2.jpeg",
             "img/shark/CsharkRN3.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 45,
@@ -632,7 +625,7 @@ const productos = [
             "img/shark/CsharkPN2.jpeg",
             "img/shark/CsharkPN3.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 46,
@@ -646,7 +639,7 @@ const productos = [
             "img/shark/Sshark3N.jpeg",
             "img/shark/Sshark3N2.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 47,
@@ -660,7 +653,7 @@ const productos = [
             "img/shark/CsharkNG.jpeg",
             "img/shark/CsharkNG2.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 48,
@@ -675,7 +668,7 @@ const productos = [
             "img/shark/CsharkNR2.jpeg",
             "img/shark/CsharkNR3.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 49,
@@ -789,7 +782,7 @@ const productos = [
             "img/breathedivinity/SbreathG3.jpeg",
             "img/breathedivinity/SbreathG4.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 57,
@@ -805,7 +798,7 @@ const productos = [
             "img/breathedivinity/SbreathN3.jpeg",
             "img/breathedivinity/SbreathN4.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 58,
@@ -820,7 +813,7 @@ const productos = [
             "img/breathedivinity/CbreathBG2.jpeg",
             "img/breathedivinity/CbreathBG3.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 59,
@@ -835,7 +828,7 @@ const productos = [
             "img/breathedivinity/PbreathBG2.jpeg",
             "img/breathedivinity/PbreathBG3.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 60,
@@ -850,7 +843,7 @@ const productos = [
             "img/breathedivinity/Cbreath3NR2.jpeg",
             "img/breathedivinity/Cbreath3NR3.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 61,
@@ -865,7 +858,7 @@ const productos = [
             "img/breathedivinity/Pbreath2N2.jpeg",
             "img/breathedivinity/Pbreath2N3.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 62,
@@ -880,7 +873,7 @@ const productos = [
             "img/breathedivinity/Cbreath2N2.jpeg",
             "img/breathedivinity/Cbreath2N3.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 63,
@@ -894,7 +887,7 @@ const productos = [
             "img/breathedivinity/CbreathNG.jpeg",
             "img/breathedivinity/CbreathNG2.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 64,
@@ -909,7 +902,7 @@ const productos = [
             "img/breathedivinity/Cbreath2NG2.jpeg",
             "img/breathedivinity/Cbreath2NG3.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 65,
@@ -924,7 +917,7 @@ const productos = [
             "img/breathedivinity/CbreathMN2.jpeg",
             "img/breathedivinity/CbreathMN3.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 66,
@@ -939,7 +932,7 @@ const productos = [
             "img/breathedivinity/CbreathAN2.jpeg",
             "img/breathedivinity/CbreathAN3.jpeg"
         ],
-        nuevo: false
+        nuevo: true
     },
     {
         id: 67,
@@ -1107,6 +1100,108 @@ const productos = [
         imagenes: [
             "img/youngla/SyoungN.jpeg"
         ],
+        nuevo: false
+    },
+
+
+    {
+        id: 3,
+        nombre: "Pre Entreno Venom Infierno",
+        categoria: "suplementos",
+        tipo: "pre-entrenos",
+        imagen: "img/suplementos/venom.jpeg",
+        imagenes: [
+            "img/suplementos/venom.jpeg",
+            "img/suplementos/venom2.jpeg",
+            "img/suplementos/venom3.jpeg"
+        ]
+    },
+    {
+        id: 79,
+        nombre: "Ghost Energy Original",
+        categoria: "suplementos",
+        tipo: "bebidas",
+        imagen: "img/suplementos/ghostOriginal.jpeg",
+        nuevo: false
+    },
+    {
+        id: 80,
+        nombre: "Ghost Energy Peaches",
+        categoria: "suplementos",
+        tipo: "bebidas",
+        imagen: "img/suplementos/ghostPeache.jpeg",
+        nuevo: false
+    },
+    {
+        id: 81,
+        nombre: "Proteina Ghost",
+        categoria: "suplementos",
+        tipo: "proteinas",
+        imagen: "img/suplementos/ghostProteina.jpeg",
+        nuevo: false
+    },
+    {
+        id: 82,
+        nombre: "Proteina Dymatize",
+        categoria: "suplementos",
+        tipo: "proteinas",
+        imagen: "img/suplementos/dymatizeProte.jpeg",
+        nuevo: false
+    },
+    {
+        id: 83,
+        nombre: "Creatina Micronized",
+        categoria: "suplementos",
+        tipo: "creatina",
+        imagen: "img/suplementos/micronizedCreatina.jpeg",
+        nuevo: false
+    },
+    {
+        id: 84,
+        nombre: "Pastillas de Cafeina",
+        categoria: "suplementos",
+        tipo: "cafeina",
+        imagen: "img/suplementos/PastillaCafeina.jpeg",
+        nuevo: false
+    },
+    {
+        id: 85,
+        nombre: "Pre Entreno Bum Thuper",
+        categoria: "suplementos",
+        tipo: "pre-entreno",
+        imagen: "img/suplementos/preBum.jpeg",
+        nuevo: false
+    },
+    {
+        id: 86,
+        nombre: "Pre Entreno Bum Thavage",
+        categoria: "suplementos",
+        tipo: "pre-entreno",
+        imagen: "img/suplementos/preBum2.jpeg",
+        nuevo: false
+    },
+    {
+        id: 87,
+        nombre: "Pre Entreno Bum Essential",
+        categoria: "suplementos",
+        tipo: "pre-entreno",
+        imagen: "img/suplementos/preBum3.jpeg",
+        nuevo: false
+    },
+    {
+        id: 88,
+        nombre: "Pre Entreno EVPXTREME",
+        categoria: "suplementos",
+        tipo: "pre-entreno",
+        imagen: "img/suplementos/preEVP.jpeg",
+        nuevo: false
+    },
+    {
+        id: 89,
+        nombre: "Glicerol EVP-AQ",
+        categoria: "suplementos",
+        tipo: "glicerol",
+        imagen: "img/suplementos/glicerolEVP.jpeg",
         nuevo: false
     }
 

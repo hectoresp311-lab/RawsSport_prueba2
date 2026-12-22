@@ -237,8 +237,8 @@
                 </h2>
             </div>
 
-            <!-- Sub-filtros: Todas / Playeras / Sudaderas / Pantalones -->
-            <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Filtro por tipo de prenda">
+            <!-- Sub-filtros: Todas / Playeras / Sudaderas / Pantalones / Otros (se ocultan en "Extras") -->
+            <nav id="nav-filtro-tipos" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Filtro por tipo de prenda">
                 <button onclick="filtrarTipoPrenda('todas')" data-filtro-tipo="todas"
                         class="btn-tipo shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-beige-arena text-negro-puro cursor-pointer">
                     Todas
@@ -254,6 +254,10 @@
                 <button onclick="filtrarTipoPrenda('pantalon')" data-filtro-tipo="pantalon"
                         class="btn-tipo shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-transparent text-beige-arena border border-beige-arena/30 hover:border-beige-arena cursor-pointer">
                     Pantalones
+                </button>
+                <button onclick="filtrarTipoPrenda('otros')" data-filtro-tipo="otros"
+                        class="btn-tipo shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-transparent text-beige-arena border border-beige-arena/30 hover:border-beige-arena cursor-pointer">
+                    Otros
                 </button>
             </nav>
         </div>
@@ -306,7 +310,7 @@
     </div>
 
     <!-- ARCHIVO EXTERNO DE MARCAS Y PRODUCTOS -->
-    <script src="productos.js?v=5"></script>
+    <script src="productos.js?v=6"></script>
 
     <!-- LÓGICA DE NAVEGACIÓN, SUB-FILTROS, ZOOM Y RESEÑAS -->
     <script>
@@ -426,30 +430,44 @@
             
             const encabezado = document.getElementById('encabezado-vista');
             const titulo = document.getElementById('titulo-marca-activa');
+            const navTipos = document.getElementById('nav-filtro-tipos');
             
             titulo.textContent = nombreMarca;
             encabezado.classList.remove('hidden');
+
+            // Oculta los sub-filtros únicamente en "Extras"
+            if (idMarca.toLowerCase() === 'extras') {
+                navTipos.classList.add('hidden');
+            } else {
+                navTipos.classList.remove('hidden');
+            }
 
             filtrarTipoPrenda('todas');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        /* 2.5 Filtra por Playera / Sudadera / Pantalón dentro de la marca activa */
+        /* 2.5 Filtra por Playera / Sudadera / Pantalón / Otros dentro de la marca activa */
         function filtrarTipoPrenda(tipo) {
             actualizarBotonesTipo(tipo);
 
-            // Orden exacto en "Todas": 1 = playeras, 2 = pantalones, 3 = sudaderas
+            // Orden exacto en "Todas": 1 = playeras, 2 = pantalones, 3 = sudaderas, 4 = otros
             const ordenTipos = {
                 'playera': 1,
                 'pantalon': 2,
                 'sudadera': 3
             };
+            const tiposPrincipales = ['playera', 'pantalon', 'sudadera'];
 
             const prendasDeMarca = productos.filter(item => {
                 const mismaMarca = item.marca && item.marca.toLowerCase() === marcaActivaId;
                 if (!mismaMarca) return false;
                 if (tipo === 'todas') return true;
-                return item.tipo && item.tipo.toLowerCase() === tipo;
+
+                const tipoItem = (item.tipo || '').toLowerCase();
+                if (tipo === 'otros') {
+                    return !tiposPrincipales.includes(tipoItem);
+                }
+                return tipoItem === tipo;
             });
 
             if (tipo === 'todas') {
@@ -497,6 +515,21 @@
                        </span>`
                     : '';
 
+                // Un solo cartel: "Talla: M" o "Tallas: S, M, L"
+                let bloqueTallas = '';
+                if (Array.isArray(producto.tallas) && producto.tallas.length > 0) {
+                    const etiqueta = producto.tallas.length === 1 ? 'Talla' : 'Tallas';
+                    bloqueTallas = `
+                        <span class="mt-2.5 inline-block px-3 py-1 rounded-full bg-negro-elevado border border-beige-arena/25 text-beige-arena text-[11px] sm:text-xs font-medium tracking-wider">
+                            ${etiqueta}: ${producto.tallas.join(', ')}
+                        </span>`;
+                } else if (typeof producto.tallas === 'string' && producto.tallas.trim() !== '') {
+                    bloqueTallas = `
+                        <span class="mt-2.5 inline-block px-3 py-1 rounded-full bg-negro-elevado border border-beige-arena/25 text-beige-arena text-[11px] sm:text-xs font-medium tracking-wider">
+                            Talla: ${producto.tallas}
+                        </span>`;
+                }
+
                 const tarjetaHTML = `
                     <article onclick="abrirZoom(${producto.id})"
                              class="tarjeta-producto rounded-2xl overflow-hidden flex flex-col cursor-pointer animar-filtrado"
@@ -511,10 +544,11 @@
                                  class="imagen-producto w-full h-full object-cover object-center">
                         </div>
 
-                        <div class="p-4 sm:p-5 bg-negro-tarjeta border-t border-beige-arena/15 text-center flex-1 flex items-center justify-center">
+                        <div class="p-4 sm:p-5 bg-negro-tarjeta border-t border-beige-arena/15 text-center flex-1 flex flex-col items-center justify-center">
                             <h2 class="font-sans text-sm sm:text-base lg:text-lg font-semibold tracking-wide text-beige-crema">
                                 ${producto.nombre}
                             </h2>
+                            ${bloqueTallas}
                         </div>
                     </article>
                 `;
@@ -533,7 +567,11 @@
                 : [producto.imagen];
             indiceZoomActual = 0;
 
-            document.getElementById('titulo-zoom').textContent = producto.nombre;
+            const textoTallas = Array.isArray(producto.tallas) && producto.tallas.length > 0
+                ? ` · ${producto.tallas.length === 1 ? 'Talla' : 'Tallas'}: ${producto.tallas.join(', ')}`
+                : (typeof producto.tallas === 'string' && producto.tallas.trim() !== '' ? ` · Talla: ${producto.tallas}` : '');
+
+            document.getElementById('titulo-zoom').textContent = producto.nombre + textoTallas;
             actualizarVistaZoom();
 
             document.getElementById('modal-zoom').classList.remove('hidden');

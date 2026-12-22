@@ -16,14 +16,16 @@ const marcas = [
    2. LISTA DE PRODUCTOS
    =====================================================================
    - Para meter un producto en Extras, pon: marca: "extras"
+   - Usa tallas: ["S", "M", "L"] para mostrar etiquetas debajo del nombre
 */
 const productos = [
     {
         id: 1,
-        nombre: "Ónix 5.0 roja Talla M |Edición Limitada|",
+        nombre: "Ónix 5.0 roja |Edición Limitada|",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "playera",
+        tallas: ["M"],
         imagen: "img/shark/shark.jpeg",
         imagenes: [
             "img/shark/shark.jpeg",
@@ -34,10 +36,11 @@ const productos = [
     },
     {
         id: 2,
-        nombre: "Sephiroth Oversized T-Shirt. Void black Talla M ",
+        nombre: "Sephiroth Oversized T-Shirt. Void black",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "playera",
+        tallas: ["M"],
         imagen: "img/breathedivinity/Sephiroth.jpeg",
         imagenes: [
             "img/breathedivinity/Sephiroth.jpeg",
@@ -52,21 +55,13 @@ const productos = [
         marca: "otras",
         imagen: "img/venom.jpeg"
     },
-    // Ejemplo de un producto dentro de "Extras":
-    {
-        id: 4,
-        nombre: "Ejemplo Producto Extra",
-        categoria: "ropa",
-        marca: "extras",
-        imagen: "img/extra_ejemplo.jpeg",
-        nuevo: false
-    },
     {
         id: 5,
-        nombre: "Everyday seamless leggings black Talla S y M",
+        nombre: "Everyday seamless leggings black",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
+        tallas: ["S", "M"],
         imagen: "img/shark/PsharkN.jpeg",
         imagenes: [
             "img/shark/PsharkN.jpeg",
@@ -77,10 +72,11 @@ const productos = [
     },
     {
         id: 6,
-        nombre: "Everyday seamless leggings blue Talla S y M",
+        nombre: "Everyday seamless leggings blue",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
+        tallas: ["S", "M"],
         imagen: "img/shark/PsharkA.jpeg",
         imagenes: [
             "img/shark/PsharkA.jpeg",
@@ -91,10 +87,11 @@ const productos = [
     },
     {
         id: 7,
-        nombre: "Weekend seamless leggings black Talla S y M",
+        nombre: "Weekend seamless leggings black",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
+        tallas: ["S", "M"],
         imagen: "img/shark/PsharkLN.jpeg",
         imagenes: [
             "img/shark/PsharkLN.jpeg",
@@ -106,10 +103,11 @@ const productos = [
     },
     {
         id: 8,
-        nombre: "Poise seamless leggings Purple Talla S y M",
+        nombre: "Poise seamless leggings Purple",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
+        tallas: ["S", "M"],
         imagen: "img/shark/PsharkR.jpeg",
         imagenes: [
             "img/shark/PsharkR.jpeg",
@@ -120,10 +118,11 @@ const productos = [
     },
     {
         id: 9,
-        nombre: "Whitney short black Talla S",
+        nombre: "Whitney short black",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
+        tallas: ["S"],
         imagen: "img/shark/PsharkSN.jpeg",
         imagenes: [
             "img/shark/PsharkSN.jpeg",
@@ -134,10 +133,11 @@ const productos = [
     },
     {
         id: 11,
-        nombre: "Campus Crest sweatshirt black Talla L",
+        nombre: "Campus Crest sweatshirt black",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "sudadera",
+        tallas: ["L"],
         imagen: "img/shark/SsharkN.jpeg",
         imagenes: [
             "img/shark/SsharkN.jpeg",
@@ -147,10 +147,11 @@ const productos = [
     },
     {
         id: 12,
-        nombre: "Power T-shirt gray Talla M y L",
+        nombre: "Power T-shirt gray",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "playera",
+        tallas: ["M", "L"],
         imagen: "img/shark/CsharkG.jpeg",
         imagenes: [
             "img/shark/CsharkG.jpeg",
@@ -161,10 +162,11 @@ const productos = [
     },
     {
         id: 13,
-        nombre: "Crest oversized crew blue Talla M y L",
+        nombre: "Crest oversized crew blue",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "sudadera",
+        tallas: ["M", "L"],
         imagen: "img/shark/SsharkA.jpeg",
         imagenes: [
             "img/shark/SsharkA.jpeg",
@@ -174,10 +176,11 @@ const productos = [
     },
     {
         id: 14,
-        nombre: "Power washed oversized boxy T-shirt Talla M y L",
+        nombre: "Power washed oversized boxy T-shirt",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "playera",
+        tallas: ["M", "L"],
         imagen: "img/shark/CsharkN.jpeg",
         imagenes: [
             "img/shark/CsharkN.jpeg",
@@ -188,10 +191,11 @@ const productos = [
     },
     {
         id: 15,
-        nombre: "Crest oversized jogger grey Talla M y L",
+        nombre: "Crest oversized jogger grey",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
+        tallas: ["M", "L"],
         imagen: "img/shark/PsharkG.jpeg",
         imagenes: [
             "img/shark/PsharkG.jpeg",
@@ -201,19 +205,21 @@ const productos = [
     },
     {
         id: 16,
-        nombre: "Crest oversized jogger black Talla M",
+        nombre: "Crest oversized jogger black",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
+        tallas: ["M"],
         imagen: "img/shark/Pshark3N.jpeg",
         nuevo: false
     },
     {
         id: 17,
-        nombre: "Crest oversized jogger blue Talla M y L",
+        nombre: "Crest oversized jogger blue",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",
+        tallas: ["M", "L"],
         imagen: "img/shark/Pshark2A.jpeg",
         imagenes: [
             "img/shark/Pshark2A.jpeg",
@@ -223,10 +229,11 @@ const productos = [
     },
     {
         id: 18,
-        nombre: "Crest oversized zip up hoddie black  Talla M",
+        nombre: "Crest oversized zip up hoddie black",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "sudadera",
+        tallas: ["M"],
         imagen: "img/shark/Sshark2N.jpeg",
         imagenes: [
             "img/shark/Sshark2N.jpeg",
@@ -236,10 +243,11 @@ const productos = [
     },
     {
         id: 19,
-        nombre: "Campus crest sweatshirt grey Talla M y L",
+        nombre: "Campus crest sweatshirt grey",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "sudadera",
+        tallas: ["M", "L"],
         imagen: "img/shark/SsharkG.jpeg",
         imagenes: [
             "img/shark/SsharkG.jpeg",
@@ -249,10 +257,11 @@ const productos = [
     },
     {
         id: 20,
-        nombre: "Crest hoddie ligth grey marl Talla M y L",
+        nombre: "Crest hoddie ligth grey marl",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "sudadera",
+        tallas: ["M", "L"],
         imagen: "img/shark/Sshark2G.jpeg",
         imagenes: [
             "img/shark/Sshark2G.jpeg",
@@ -262,10 +271,11 @@ const productos = [
     },
     {
         id: 21,
-        nombre: "Shadow seamless T-shirt grey Talla M y L",
+        nombre: "Shadow seamless T-shirt grey",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "playera",
+        tallas: ["M", "L"],
         imagen: "img/shark/Cshark2G.jpeg",
         imagenes: [
             "img/shark/Cshark2G.jpeg",
@@ -275,10 +285,11 @@ const productos = [
     },
     {
         id: 22,
-        nombre: "Shadow seamless T-shirt red Talla M",
+        nombre: "Shadow seamless T-shirt red",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "playera",
+        tallas: ["M"],
         imagen: "img/shark/CsharkR.jpeg",
         imagenes: [
             "img/shark/CsharkR.jpeg",
@@ -288,10 +299,11 @@ const productos = [
     },
     {
         id: 23,
-        nombre: "Ónix 5.0 Manga Larga Talla M |Edición Limitada|",
+        nombre: "Ónix 5.0 Manga Larga |Edición Limitada|",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "playera",
+        tallas: ["S","M"],
         imagen: "img/shark/CsharkGA.jpeg",
         imagenes: [
             "img/shark/CsharkGA.jpeg",
@@ -302,10 +314,11 @@ const productos = [
     },
     {
         id: 24,
-        nombre: "Tarnished uncuffed luxury cargo [vintage ver1] Talla M",
+        nombre: "Tarnished uncuffed luxury cargo [vintage ver1]",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "pantalon",
+        tallas: ["M"],
         imagen: "img/breathedivinity/PbreathG.jpeg",
         imagenes: [
             "img/breathedivinity/PbreathG.jpeg",
@@ -317,10 +330,11 @@ const productos = [
     },
     {
         id: 25,
-        nombre: "Tarnished uncuffed luxury cargos [void black] Talla M y S",
+        nombre: "Tarnished uncuffed luxury cargos [void black]",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "pantalon",
+        tallas: ["S", "M"],
         imagen: "img/breathedivinity/PbreathN.jpeg",
         imagenes: [
             "img/breathedivinity/PbreathN.jpeg",
@@ -332,10 +346,11 @@ const productos = [
     },
     {
         id: 26,
-        nombre: "Tarnished uncuffed luxury cargo [vintage ver2] Talla S",
+        nombre: "Tarnished uncuffed luxury cargo [vintage ver2]",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "pantalon",
+        tallas: ["S"],
         imagen: "img/breathedivinity/Pbreath2G.jpeg",
         imagenes: [
             "img/breathedivinity/Pbreath2G.jpeg",
@@ -347,10 +362,11 @@ const productos = [
     },
     {
         id: 27,
-        nombre: "Sephiroth oversized T-shirt [nigthmare] Talla M y L",
+        nombre: "Sephiroth oversized T-shirt [nigthmare]",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "playera",
+        tallas: ["M", "L"],
         imagen: "img/breathedivinity/CbreathNR.jpeg",
         imagenes: [
             "img/breathedivinity/CbreathNR.jpeg",
@@ -360,10 +376,11 @@ const productos = [
     },
     {
         id: 28,
-        nombre: "Sephiroth oversized T-shirt [Blood metal] Talla M y L",
+        nombre: "Sephiroth oversized T-shirt [Blood metal]",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "playera",
+        tallas: ["M", "L"],
         imagen: "img/breathedivinity/CbreathN.jpeg",
         imagenes: [
             "img/breathedivinity/CbreathN.jpeg",
@@ -373,10 +390,11 @@ const productos = [
     },
     {
         id: 29,
-        nombre: "Void tech Venom texture short-sleeve compression [Divine white] Talla S,M,L",
+        nombre: "Void tech Venom texture short-sleeve compression [Divine white]",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "playera",
+        tallas: ["S", "M", "L"],
         imagen: "img/breathedivinity/CbreathB.jpeg",
         imagenes: [
             "img/breathedivinity/CbreathB.jpeg",
@@ -386,10 +404,11 @@ const productos = [
     },
     {
         id: 30,
-        nombre: "Void tech Arachnid Venom texture SS compression [nightmare] Talla L (Ultima pieza)",
+        nombre: "Void tech Arachnid Venom texture SS compression [nightmare] (Ultima pieza)",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "playera",
+        tallas: ["L"],
         imagen: "img/breathedivinity/Cbreath2NR.jpeg",
         imagenes: [
             "img/breathedivinity/Cbreath2NR.jpeg",
@@ -399,10 +418,11 @@ const productos = [
     },
     {
         id: 31,
-        nombre: "Doom Tech Spider-Corpse Venom Texture Short Sleeve Compression Talla M",
+        nombre: "Doom Tech Spider-Corpse Venom Texture Short Sleeve Compression",
         categoria: "ropa",
         marca: "breathedivinity",
         tipo: "playera",
+        tallas: ["M"],
         imagen: "img/breathedivinity/Cbreath2B.jpeg",
         imagenes: [
             "img/breathedivinity/Cbreath2B.jpeg",
@@ -412,10 +432,11 @@ const productos = [
     },
     {
         id: 32,
-        nombre: "Hoddie black Talla L",
+        nombre: "Hoddie black",
         categoria: "ropa",
         marca: "berserk",
         tipo: "sudadera",
+        tallas: ["L"],
         imagen: "img/berserk/Sberserk.jpeg",
         imagenes: [
             "img/berserk/Sberserk.jpeg",
@@ -426,10 +447,11 @@ const productos = [
     },
     {
         id: 33,
-        nombre: "Batman zombie Talla S",
+        nombre: "Batman zombie",
         categoria: "ropa",
         marca: "civil",
         tipo: "playera",
+        tallas: ["S"],
         imagen: "img/civil/CcivilBat.jpeg",
         imagenes: [
             "img/civil/CcivilBat.jpeg",
@@ -440,10 +462,11 @@ const productos = [
     },
     {
         id: 34,
-        nombre: "Leggend killer oversized Talla S",
+        nombre: "Leggend killer oversized",
         categoria: "ropa",
         marca: "civil",
         tipo: "playera",
+        tallas: ["S"],
         imagen: "img/civil/CcivilLK.jpeg",
         imagenes: [
             "img/civil/CcivilLK.jpeg",
@@ -469,10 +492,11 @@ const productos = [
     },
     {
         id: 36,
-        nombre: "Inferno pump cover Talla S",
+        nombre: "Inferno pump cover",
         categoria: "ropa",
         marca: "control",
         tipo: "playera",
+        tallas: ["S"],
         imagen: "img/control/CcontrolNA.jpeg",
         imagenes: [
             "img/control/CcontrolNA.jpeg",
@@ -482,10 +506,11 @@ const productos = [
     },
     {
         id: 37,
-        nombre: "Dusk Lightweight Tee Talla S",
+        nombre: "Dusk Lightweight Tee",
         categoria: "ropa",
         marca: "control",
         tipo: "playera",
+        tallas: ["S"],
         imagen: "img/control/CcontrolB.jpeg",
         imagenes: [
             "img/control/CcontrolB.jpeg",
@@ -495,10 +520,11 @@ const productos = [
     },
     {
         id: 38,
-        nombre: "Supercharged Lightweight Talla S",
+        nombre: "Supercharged Lightweight",
         categoria: "ropa",
         marca: "control",
         tipo: "playera",
+        tallas: ["S"],
         imagen: "img/control/Ccontrol2NA.jpeg",
         imagenes: [
             "img/control/Ccontrol2NA.jpeg",
@@ -508,10 +534,11 @@ const productos = [
     },
     {
         id: 39,
-        nombre: "Three pack Tank smoked (Blanca y Gris) Talla S",
+        nombre: "Three pack Tank smoked (Blanca y Gris)",
         categoria: "ropa",
         marca: "control",
         tipo: "playera",
+        tallas: ["S"],
         imagen: "img/control/CcontrolPack.jpeg",
         imagenes: [
             "img/control/CcontrolPack.jpeg",
@@ -522,10 +549,11 @@ const productos = [
     },
     {
         id: 40,
-        nombre: "Demon slayer Talla M",
+        nombre: "Demon slayer",
         categoria: "ropa",
         marca: "darcsport",
         tipo: "playera",
+        tallas: ["M"],
         imagen: "img/darc/CdarcDV.jpeg",
         imagenes: [
             "img/darc/CdarcDV.jpeg",
@@ -536,10 +564,11 @@ const productos = [
     },
     {
         id: 41,
-        nombre: "Dragon ball Z Talla M",
+        nombre: "Dragon ball Z",
         categoria: "ropa",
         marca: "darcsport",
         tipo: "playera",
+        tallas: ["M"],
         imagen: "img/darc/CdarcDB.jpeg",
         imagenes: [
             "img/darc/CdarcDB.jpeg"
@@ -548,16 +577,538 @@ const productos = [
     },
     {
         id: 42,
-        nombre: "Dragon ball súper Talla M",
+        nombre: "Dragon ball súper",
         categoria: "ropa",
         marca: "darcsport",
         tipo: "playera",
+        tallas: ["M"],
         imagen: "img/darc/Cdarc2DB.jpeg",
         imagenes: [
             "img/darc/Cdarc2DB.jpeg",
             "img/darc/Cdarc2DB2.jpeg"
         ],
         nuevo: false
+    },
+    {
+        id: 43,
+        nombre: "Vengeance T-shirt blue",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "playera",
+        tallas: ["S","M"],
+        imagen: "img/shark/CsharkAN.jpeg",
+        imagenes: [
+            "img/shark/CsharkAN.jpeg",
+            "img/shark/CsharkAN2.jpeg",
+            "img/shark/CsharkAN3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 44,
+        nombre: "Vengeance T-shirt red",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "playera",
+        tallas: ["M","L"],
+        imagen: "img/shark/CsharkRN.jpeg",
+        imagenes: [
+            "img/shark/CsharkRN.jpeg",
+            "img/shark/CsharkRN2.jpeg",
+            "img/shark/CsharkRN3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 45,
+        nombre: "Vengeance T-shirt purple",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "playera",
+        tallas: ["M"],
+        imagen: "img/shark/CsharkPN.jpeg",
+        imagenes: [
+            "img/shark/CsharkPN.jpeg",
+            "img/shark/CsharkPN2.jpeg",
+            "img/shark/CsharkPN3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 46,
+        nombre: "1/4 zip hoddie Black ",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "playera",
+        tallas: ["S"],
+        imagen: "img/shark/Sshark3N.jpeg",
+        imagenes: [
+            "img/shark/Sshark3N.jpeg",
+            "img/shark/Sshark3N2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 47,
+        nombre: "Shirt black and gray",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "playera",
+        tallas: ["M"],
+        imagen: "img/shark/CsharkNG.jpeg",
+        imagenes: [
+            "img/shark/CsharkNG.jpeg",
+            "img/shark/CsharkNG2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 48,
+        nombre: "Gymshark x Carlos Belcast",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "playera",
+        tallas: ["L"],
+        imagen: "img/shark/CsharkNR.jpeg",
+        imagenes: [
+            "img/shark/CsharkNR.jpeg",
+            "img/shark/CsharkNR2.jpeg",
+            "img/shark/CsharkNR3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 49,
+        nombre: "Tennis darcs sport",
+        categoria: "ropa",
+        marca: "darcsport",
+        tipo: "",
+        tallas: ["8-8.5 mx"],
+        imagen: "img/darc/ZdarcNR.jpeg",
+        imagenes: [
+            "img/darc/ZdarcNR.jpeg",
+            "img/darc/ZdarcNR2.jpeg",
+            "img/darc/ZdarcNR3.jpeg",
+            "img/darc/ZdarcNR4.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 50,
+        nombre: "Silicone lifting straps Red",
+        categoria: "ropa",
+        marca: "extras",
+        tipo: "",
+        imagen: "img/extras/SsharkR.jpeg",
+        imagenes: [
+            "img/extras/SsharkR.jpeg",
+            "img/extras/SsharkR2.jpeg",
+            "img/extras/SsharkR3.jpeg",
+            "img/extras/SsharkR4.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 51,
+        nombre: "Silicone lifting straps Blue",
+        categoria: "ropa",
+        marca: "extras",
+        tipo: "",
+        imagen: "img/extras/SsharkA.jpeg",
+        imagenes: [
+            "img/extras/SsharkA.jpeg",
+            "img/extras/SsharkA2.jpeg",
+            "img/extras/SsharkA3.jpeg",
+            "img/extras/SsharkA4.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 52,
+        nombre: "Silicone lifting straps Black",
+        categoria: "ropa",
+        marca: "extras",
+        tipo: "",
+        imagen: "img/extras/SsharkN.jpeg",
+        imagenes: [
+            "img/extras/SsharkN.jpeg",
+            "img/extras/SsharkN2.jpeg",
+            "img/extras/SsharkN3.jpeg",
+            "img/extras/SsharkN4.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 53,
+        nombre: "Youngla Keychains White",
+        categoria: "ropa",
+        marca: "extras",
+        tipo: "",
+        imagen: "img/extras/YyounglaB.jpeg",
+        imagenes: [
+            "img/extras/YyounglaB.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 54,
+        nombre: "Youngla Keychains Red",
+        categoria: "ropa",
+        marca: "extras",
+        tipo: "",
+        imagen: "img/extras/YyounglaR.jpeg",
+        imagenes: [
+            "img/extras/YyounglaR.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 55,
+        nombre: "Youngla Keychains",
+        categoria: "ropa",
+        marca: "extras",
+        tipo: "",
+        imagen: "img/extras/YyounglaS.jpeg",
+        imagenes: [
+            "img/extras/YyounglaS.jpeg",
+            "img/extras/YyounglaS2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 56,
+        nombre: "Vengeance Embroidered Oversized Crewneck. Porcelain",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "sudadera",
+        tallas: ["M"],
+        imagen: "img/breathedivinity/SbreathG.jpeg",
+        imagenes: [
+            "img/breathedivinity/SbreathG.jpeg",
+            "img/breathedivinity/SbreathG2.jpeg",
+            "img/breathedivinity/SbreathG3.jpeg",
+            "img/breathedivinity/SbreathG4.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 57,
+        nombre: "Vengeance Embroidered Oversized Crewneck. Shadow",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "sudadera",
+        tallas: ["S","M"],
+        imagen: "img/breathedivinity/SbreathN.jpeg",
+        imagenes: [
+            "img/breathedivinity/SbreathN.jpeg",
+            "img/breathedivinity/SbreathN2.jpeg",
+            "img/breathedivinity/SbreathN3.jpeg",
+            "img/breathedivinity/SbreathN4.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 58,
+        nombre: "Doom Tech Spider-Corpse Longsleeve Compression. Divine white",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "playera",
+        tallas: ["M"],
+        imagen: "img/breathedivinity/CbreathBG.jpeg",
+        imagenes: [
+            "img/breathedivinity/CbreathBG.jpeg",
+            "img/breathedivinity/CbreathBG2.jpeg",
+            "img/breathedivinity/CbreathBG3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 59,
+        nombre: "Essential embroidered uncuffed sweatphants bone",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "pantalon",
+        tallas: ["M"],
+        imagen: "img/breathedivinity/PbreathBG.jpeg",
+        imagenes: [
+            "img/breathedivinity/PbreathBG.jpeg",
+            "img/breathedivinity/PbreathBG2.jpeg",
+            "img/breathedivinity/PbreathBG3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 60,
+        nombre: "Doom tech armored shortsleeve compression. Nightmare",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "playera",
+        tallas: ["L"],
+        imagen: "img/breathedivinity/Cbreath3NR.jpeg",
+        imagenes: [
+            "img/breathedivinity/Cbreath3NR.jpeg",
+            "img/breathedivinity/Cbreath3NR2.jpeg",
+            "img/breathedivinity/Cbreath3NR3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 61,
+        nombre: "Jogger midnight",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "pantalon",
+        tallas: ["L"],
+        imagen: "img/breathedivinity/Pbreath2N.jpeg",
+        imagenes: [
+            "img/breathedivinity/Pbreath2N.jpeg",
+            "img/breathedivinity/Pbreath2N2.jpeg",
+            "img/breathedivinity/Pbreath2N3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 62,
+        nombre: "Doom tech armored shortsleeve compression. Void black",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "playera",
+        tallas: ["L"],
+        imagen: "img/breathedivinity/Cbreath2N.jpeg",
+        imagenes: [
+            "img/breathedivinity/Cbreath2N.jpeg",
+            "img/breathedivinity/Cbreath2N2.jpeg",
+            "img/breathedivinity/Cbreath2N3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 63,
+        nombre: "Doom tech armored cut off compression. Shadow",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "playera",
+        tallas: ["M"],
+        imagen: "img/breathedivinity/CbreathNG.jpeg",
+        imagenes: [
+            "img/breathedivinity/CbreathNG.jpeg",
+            "img/breathedivinity/CbreathNG2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 64,
+        nombre: "Condemned Oversized Tunic Tee. ghost",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "playera",
+        tallas: ["S"],
+        imagen: "img/breathedivinity/Cbreath2NG.jpeg",
+        imagenes: [
+            "img/breathedivinity/Cbreath2NG.jpeg",
+            "img/breathedivinity/Cbreath2NG2.jpeg",
+            "img/breathedivinity/Cbreath2NG3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 65,
+        nombre: "Doom Tech Spider Corpse Short Sleeve Compression. amethyst",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "playera",
+        tallas: ["M"],
+        imagen: "img/breathedivinity/CbreathMN.jpeg",
+        imagenes: [
+            "img/breathedivinity/CbreathMN.jpeg",
+            "img/breathedivinity/CbreathMN2.jpeg",
+            "img/breathedivinity/CbreathMN3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 66,
+        nombre: "Doom Tech Spider Corpse Short Sleeve Compression. nocturne",
+        categoria: "ropa",
+        marca: "breathedivinity",
+        tipo: "playera",
+        tallas: ["M"],
+        imagen: "img/breathedivinity/CbreathAN.jpeg",
+        imagenes: [
+            "img/breathedivinity/CbreathAN.jpeg",
+            "img/breathedivinity/CbreathAN2.jpeg",
+            "img/breathedivinity/CbreathAN3.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 67,
+        nombre: "Gorra caw boy",
+        categoria: "ropa",
+        marca: "youngla",
+        tipo: "",
+        imagen: "img/youngla/GyoungN.jpeg",
+        imagenes: [
+            "img/youngla/GyoungN.jpeg",
+            "img/youngla/GyoungN2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 68,
+        nombre: "Compresión Tank top",
+        categoria: "ropa",
+        marca: "youngla",
+        tipo: "playera",
+        tallas: ["S"],
+        imagen: "img/youngla/CyoungA.jpeg",
+        imagenes: [
+            "img/youngla/CyoungA.jpeg",
+            "img/youngla/CyoungA2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 69,
+        nombre: "Over pegaso",
+        categoria: "ropa",
+        marca: "youngla",
+        tipo: "playera",
+        tallas: ["M","L","XL"],
+        imagen: "img/youngla/CyoungPega.jpeg",
+        imagenes: [
+            "img/youngla/CyoungPega.jpeg",
+            "img/youngla/CyoungPega2.jpeg",
+            "img/youngla/CyoungPega3.jpeg",
+            "img/youngla/CyoungPega4.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 70,
+        nombre: "Over pegaso",
+        categoria: "ropa",
+        marca: "youngla",
+        tipo: "playera",
+        tallas: ["M"],
+        imagen: "img/youngla/Cyoung2Pega.jpeg",
+        imagenes: [
+            "img/youngla/Cyoung2Pega.jpeg",
+            "img/youngla/Cyoung2Pega2.jpeg",
+            "img/youngla/Cyoung2Pega3.jpeg",
+            "img/youngla/Cyoung2Pega4.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 71,
+        nombre: "Jogger Youngla black",
+        categoria: "ropa",
+        marca: "youngla",
+        tipo: "pantalon",
+        tallas: ["S"],
+        imagen: "img/youngla/PyoungN.jpeg",
+        imagenes: [
+            "img/youngla/PyoungN.jpeg",
+            "img/youngla/PyoungN2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 72,
+        nombre: "Over white",
+        categoria: "ropa",
+        marca: "youngla",
+        tipo: "playera",
+        tallas: ["XL"],
+        imagen: "img/youngla/CyoungB.jpeg",
+        imagenes: [
+            "img/youngla/CyoungB.jpeg",
+            "img/youngla/CyoungB2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 73,
+        nombre: "Compression Batman manga corta",
+        categoria: "ropa",
+        marca: "youngla",
+        tipo: "playera",
+        tallas: ["S","L"],
+        imagen: "img/youngla/CyoungBatR.jpeg",
+        imagenes: [
+            "img/youngla/CyoungBatR.jpeg",
+            "img/youngla/CyoungBatR2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 74,
+        nombre: "Compresión Batman manga larga",
+        categoria: "ropa",
+        marca: "youngla",
+        tipo: "playera",
+        tallas: ["M","L"],
+        imagen: "img/youngla/Cyoung2BatR.jpeg",
+        imagenes: [
+            "img/youngla/Cyoung2BatR.jpeg",
+            "img/youngla/Cyoung2BatR2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 75,
+        nombre: "Compresión Batman manga larga",
+        categoria: "ropa",
+        marca: "youngla",
+        tipo: "playera",
+        tallas: ["S"],
+        imagen: "img/youngla/CyoungBatN.jpeg",
+        imagenes: [
+            "img/youngla/CyoungBatN.jpeg",
+            "img/youngla/CyoungBatN2.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 76,
+        nombre: "Sport bra black",
+        categoria: "ropa",
+        marca: "youngla",
+        tipo: "playera",
+        tallas: ["M"],
+        imagen: "img/youngla/ByoungN.jpeg",
+        imagenes: [
+            "img/youngla/ByoungN.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 77,
+        nombre: "Sport bra pink",
+        categoria: "ropa",
+        marca: "youngla",
+        tipo: "playera",
+        tallas: ["S"],
+        imagen: "img/youngla/ByoungR.jpeg",
+        imagenes: [
+            "img/youngla/ByoungR.jpeg"
+        ],
+        nuevo: false
+    },
+    {
+        id: 78,
+        nombre: "Cropped hoddie black",
+        categoria: "ropa",
+        marca: "youngla",
+        tipo: "sudadera",
+        tallas: ["XS","L"],
+        imagen: "img/youngla/SyoungN.jpeg",
+        imagenes: [
+            "img/youngla/SyoungN.jpeg"
+        ],
+        nuevo: false
     }
+
 
 ];

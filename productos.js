@@ -79,6 +79,21 @@ const productos = [
         nuevo: false
     },
     {
+        id: 10,
+        nombre: "Poise seamless leggings Purple",
+        categoria: "ropa",
+        marca: "gymshark",
+        tipo: "pantalon",
+        tallas: ["S", "M"],
+        imagen: "img/shark/Pshark2N3.jpeg",
+        imagenes: [
+            "img/shark/Pshark2N3.jpeg",
+            "img/shark/Pshark2N2.jpeg",
+            "img/shark/Pshark2N4.jpeg"
+        ],
+        nuevo: false
+    },
+    {
         id: 7,
         nombre: "Weekend seamless leggings black",
         categoria: "ropa",
@@ -89,14 +104,14 @@ const productos = [
         imagenes: [
             "img/shark/PsharkLN.jpeg",
             "img/shark/PsharkLN2.jpeg",
-            "img/shark/Pshark2N2.jpeg",
+            //"img/shark/Pshark2N2.jpeg",
             "img/shark/PsharkLN3.jpeg"
         ],
         nuevo: false
     },
     {
         id: 8,
-        nombre: "Poise seamless leggings Purple",
+        nombre: "Poise seamless leggings Cafe",
         categoria: "ropa",
         marca: "gymshark",
         tipo: "pantalon",

@@ -144,6 +144,71 @@
         .animar-modal {
             animation: entradaModal 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+
+        /* Estilos del apartado de Reseñas */
+        .rs-reviews-wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px 0 60px;
+            color: #F5EFE6;
+            font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        }
+        .rs-card {
+            background: #111111;
+            border: 1px solid rgba(230, 220, 200, 0.16);
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 28px;
+        }
+        .rs-title { margin: 0 0 6px; font-family: "Cinzel", serif; font-size: 1.35rem; color: #E6DCC8; letter-spacing: 0.05em; }
+        .rs-subtitle { margin: 0 0 18px; font-size: 0.9rem; color: #9E927B; }
+        .rs-field { margin-bottom: 14px; }
+        .rs-field label { display: block; font-size: 0.85rem; color: #E6DCC8; margin-bottom: 6px; font-weight: 600; }
+        .rs-input, .rs-textarea {
+            width: 100%; box-sizing: border-box; background: #080808;
+            border: 1px solid rgba(230, 220, 200, 0.25); border-radius: 10px; padding: 11px 13px;
+            color: #F5EFE6; font-size: 0.95rem; outline: none;
+        }
+        .rs-input:focus, .rs-textarea:focus { border-color: #CBB994; }
+        .rs-textarea { min-height: 95px; resize: vertical; }
+        .rs-stars-picker { display: flex; gap: 8px; font-size: 1.9rem; cursor: pointer; user-select: none; }
+        .rs-star { color: #3a342c; transition: transform 0.12s ease, color 0.12s ease; }
+        .rs-star.active { color: #d4af37; }
+        .rs-star:hover { transform: scale(1.12); }
+        .rs-file-input { width: 100%; color: #9E927B; font-size: 0.88rem; }
+        .rs-preview {
+            display: none; margin-top: 10px; max-width: 140px; max-height: 140px;
+            border-radius: 10px; border: 1px solid rgba(230, 220, 200, 0.25); object-fit: cover;
+        }
+        .rs-btn {
+            width: 100%; background: #E6DCC8; color: #080808; border: none;
+            border-radius: 10px; padding: 13px; font-size: 0.95rem; font-weight: 700;
+            cursor: pointer; transition: background-color 0.2s ease, opacity 0.15s ease;
+        }
+        .rs-btn:hover { background: #CBB994; }
+        .rs-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .rs-status { margin-top: 10px; font-size: 0.88rem; color: #E6DCC8; min-height: 20px; }
+        .rs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+        .rs-review-item {
+            background: #111111; border: 1px solid rgba(230, 220, 200, 0.16); border-radius: 14px;
+            padding: 16px; display: flex; flex-direction: column; gap: 10px;
+        }
+        .rs-review-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .rs-author { font-weight: 700; color: #F5EFE6; font-size: 0.98rem; }
+        .rs-date { font-size: 0.78rem; color: #9E927B; }
+        .rs-rating-stars { color: #d4af37; font-size: 1rem; letter-spacing: 1px; }
+        .rs-comment { margin: 0; font-size: 0.92rem; line-height: 1.45; color: #E6DCC8; word-break: break-word; }
+        .rs-photo {
+            width: 100%; height: 190px; object-fit: cover; border-radius: 10px;
+            cursor: zoom-in; border: 1px solid rgba(230, 220, 200, 0.2);
+        }
+        .rs-empty { color: #9E927B; font-size: 0.92rem; text-align: center; padding: 20px 0; }
+        .rs-zoom-modal {
+            display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92);
+            z-index: 99999; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out;
+        }
+        .rs-zoom-modal.open { display: flex; }
+        .rs-zoom-modal img { max-width: 95vw; max-height: 90vh; border-radius: 12px; object-fit: contain; }
     </style>
 </head>
 <body class="antialiased selection:bg-beige-arena selection:text-negro-puro min-h-dvh flex flex-col">
@@ -237,7 +302,7 @@
                 </h2>
             </div>
 
-            <!-- Sub-filtros de Ropa (se ocultan en "Extras" y en "Suplementos") -->
+            <!-- Sub-filtros de Ropa -->
             <nav id="nav-filtro-tipos" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Filtro por tipo de prenda">
                 <button onclick="filtrarTipoPrenda('todas')" data-filtro-tipo="todas"
                         class="btn-tipo shrink-0 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 bg-beige-arena text-negro-puro cursor-pointer">
@@ -511,7 +576,7 @@
             });
         }
 
-        /* 1.5 Dibuja la portada única de Suplementos (estilo tarjeta de marca) */
+        /* 1.5 Dibuja la portada única de Suplementos */
         function mostrarPortadaSuplementos() {
             const contenedor = document.getElementById('grid-catalogo');
             const cantidad = productos.filter(p => normalizarTexto(p.categoria) === 'suplementos').length;
@@ -560,7 +625,6 @@
             navSuplementos.classList.add('hidden');
             encabezado.classList.remove('hidden');
 
-            // Oculta los sub-filtros únicamente en "Extras"
             if (idMarca.toLowerCase() === 'extras') {
                 navTipos.classList.add('hidden');
             } else {
@@ -598,7 +662,6 @@
         function filtrarTipoPrenda(tipo) {
             actualizarBotonesTipo(tipo);
 
-            // Orden exacto en "Todas": 1 = playeras, 2 = pantalones, 3 = sudaderas, 4 = otros
             const ordenTipos = {
                 'playera': 1,
                 'pantalon': 2,
@@ -636,7 +699,6 @@
             const titulo = document.getElementById('titulo-marca-activa');
             titulo.textContent = nombresSuplementos[tipo] || 'Suplementos';
 
-            // Orden exacto en "Todos": 1 = bebidas, 2 = proteinas, 3 = creatina, 4 = cafeina, 5 = pre-entrenos, 6 = glicerol
             function obtenerPrioridadSuplemento(tipoTexto) {
                 const t = normalizarTexto(tipoTexto);
                 if (t === 'bebida' || t === 'bebidas') return 1;
@@ -686,27 +748,27 @@
                     : 1;
 
                 const etiquetaNuevo = producto.nuevo
-                    ? `<span class="absolute top-3 right-3 z-10 px-3 py-1 rounded-full bg-beige-arena text-negro-puro text-[10px] sm:text-xs font-bold uppercase tracking-widest shadow-lg">
-                           Nuevo
-                       </span>`
+                    ? `<span class="absolute top-3 right-3 z-10 px-3 py-1 rounded-full bg-beige-arena text-negro-puro text-[10px] font-bold uppercase tracking-widest shadow-md">
+                            Nuevo
+                        </span>`
                     : '';
 
                 const indicadorGaleria = totalFotos > 1
-                    ? `<span class="absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-full bg-black/75 border border-beige-arena/30 text-beige-crema text-[10px] font-semibold tracking-wider">
-                           1/${totalFotos} fotos
-                       </span>`
+                    ? `<span class="absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-full bg-black/75 border border-beige-arena/30 text-beige-crema text-[11px] font-medium tracking-wide">
+                            1/${totalFotos} fotos
+                        </span>`
                     : '';
 
                 let bloqueTallas = '';
                 if (Array.isArray(producto.tallas) && producto.tallas.length > 0) {
                     const etiqueta = producto.tallas.length === 1 ? 'Talla' : 'Tallas';
                     bloqueTallas = `
-                        <span class="mt-2.5 inline-block px-3 py-1 rounded-full bg-negro-elevado border border-beige-arena/25 text-beige-arena text-[11px] sm:text-xs font-medium tracking-wider">
+                        <span class="mt-2.5 inline-block px-3 py-1 rounded-full bg-negro-elevado border border-beige-arena/25 text-[11px] font-medium uppercase tracking-wider text-beige-arena">
                             ${etiqueta}: ${producto.tallas.join(', ')}
                         </span>`;
                 } else if (typeof producto.tallas === 'string' && producto.tallas.trim() !== '') {
                     bloqueTallas = `
-                        <span class="mt-2.5 inline-block px-3 py-1 rounded-full bg-negro-elevado border border-beige-arena/25 text-beige-arena text-[11px] sm:text-xs font-medium tracking-wider">
+                        <span class="mt-2.5 inline-block px-3 py-1 rounded-full bg-negro-elevado border border-beige-arena/25 text-[11px] font-medium uppercase tracking-wider text-beige-arena">
                             Talla: ${producto.tallas}
                         </span>`;
                 }
@@ -718,7 +780,7 @@
                         <div class="relative aspect-[4/5] w-full overflow-hidden bg-negro-elevado">
                             ${etiquetaNuevo}
                             ${indicadorGaleria}
-                            <img src="${producto.imagen}" 
+                            <img src="${producto.imagen}"
                                  alt="${producto.nombre}"
                                  loading="lazy"
                                  onerror="this.src='https://placehold.co/600x750/141414/E6DCC8?text=Imagen+Producto'"
@@ -791,22 +853,251 @@
             document.body.style.overflow = '';
         }
 
-        /* 5. Apartado de Reseñas (temporalmente en construcción) */
+        /* 5. Apartado de Reseñas (Firebase + Cloudinary) */
         function mostrarSeccionResenas() {
             const contenedor = document.getElementById('grid-catalogo');
             contenedor.innerHTML = `
-                <div class="col-span-full flex flex-col items-center justify-center py-24 px-4 text-center animar-filtrado">
-                    <div class="bg-negro-tarjeta border border-beige-arena/20 rounded-2xl px-8 py-12 max-w-md w-full shadow-xl">
-                        <h2 class="font-serif text-2xl sm:text-3xl font-semibold uppercase tracking-widest text-beige-crema">
-                            Trabajando en ello
-                        </h2>
-                        <p class="mt-3 text-sm text-beige-apagado">
-                            Esta sección estará disponible muy pronto.
-                        </p>
+              <div class="col-span-full w-full rs-reviews-wrap animar-filtrado">
+                <div class="rs-card">
+                  <h2 class="rs-title">Deja tu reseña</h2>
+                  <p class="rs-subtitle">Cuéntanos tu experiencia con tu pedido y comparte una foto si gustas.</p>
+
+                  <form id="rsReviewForm">
+                    <div class="rs-field">
+                      <label for="rsNombre">Tu nombre *</label>
+                      <input id="rsNombre" class="rs-input" type="text" maxlength="50" placeholder="Ej. Carlos M." required>
                     </div>
+
+                    <div class="rs-field">
+                      <label>Calificación *</label>
+                      <div class="rs-stars-picker" id="rsStarsPicker" aria-label="Calificación en estrellas">
+                        <span class="rs-star active" data-value="1">★</span>
+                        <span class="rs-star active" data-value="2">★</span>
+                        <span class="rs-star active" data-value="3">★</span>
+                        <span class="rs-star active" data-value="4">★</span>
+                        <span class="rs-star active" data-value="5">★</span>
+                      </div>
+                    </div>
+
+                    <div class="rs-field">
+                      <label for="rsComentario">Comentario *</label>
+                      <textarea id="rsComentario" class="rs-textarea" maxlength="500" placeholder="¿Qué te pareció la calidad, entrega o el producto?" required></textarea>
+                    </div>
+
+                    <div class="rs-field">
+                      <label for="rsFoto">Foto de tu pedido (opcional)</label>
+                      <input id="rsFoto" class="rs-file-input" type="file" accept="image/*">
+                      <img id="rsPreview" class="rs-preview" alt="Vista previa de la foto">
+                    </div>
+
+                    <button id="rsSubmitBtn" class="rs-btn" type="submit">Enviar reseña</button>
+                    <div id="rsStatus" class="rs-status"></div>
+                  </form>
                 </div>
+
+                <h3 class="rs-title" style="margin-bottom: 14px;">Reseñas de clientes</h3>
+                <div id="rsReviewsList" class="rs-grid">
+                  <div class="rs-empty">Cargando reseñas...</div>
+                </div>
+              </div>
+
+              <div id="rsZoomModal" class="rs-zoom-modal" title="Clic para cerrar">
+                <img id="rsZoomImg" src="" alt="Foto ampliada de reseña">
+              </div>
             `;
+
+            if (window.inicializarResenasUI) {
+                window.inicializarResenasUI();
+            }
         }
+    </script>
+
+    <!-- CONEXIÓN A FIREBASE Y CLOUDINARY PARA RESEÑAS -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            addDoc,
+            query,
+            orderBy,
+            onSnapshot,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAiAY4zj29ZoA5j07Vc2W0_cb3w6wh6lGk",
+            authDomain: "raws-sports.firebaseapp.com",
+            projectId: "raws-sports",
+            storageBucket: "raws-sports.firebasestorage.app",
+            messagingSenderId: "646184253200",
+            appId: "1:646184253200:web:406d80387b5f59fa8b9795"
+        };
+
+        const CLOUDINARY_CLOUD_NAME = "lhsul9rk";
+        const CLOUDINARY_UPLOAD_PRESET = "raws_resenas";
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        let unsubscribeResenas = null;
+
+        async function subirImagenCloudinary(file) {
+            const formData = new FormData();
+            formData.append("file", file);
+            formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+            const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`, {
+                method: "POST",
+                body: formData
+            });
+            if (!res.ok) throw new Error("No se pudo subir la imagen.");
+            const data = await res.json();
+            return data.secure_url;
+        }
+
+        window.inicializarResenasUI = function () {
+            const form = document.getElementById("rsReviewForm");
+            if (!form) return;
+
+            const nombreInput = document.getElementById("rsNombre");
+            const comentarioInput = document.getElementById("rsComentario");
+            const fotoInput = document.getElementById("rsFoto");
+            const previewImg = document.getElementById("rsPreview");
+            const submitBtn = document.getElementById("rsSubmitBtn");
+            const statusEl = document.getElementById("rsStatus");
+            const listEl = document.getElementById("rsReviewsList");
+            const starsPicker = document.getElementById("rsStarsPicker");
+            const zoomModal = document.getElementById("rsZoomModal");
+            const zoomImg = document.getElementById("rsZoomImg");
+
+            let selectedStars = 5;
+
+            starsPicker.addEventListener("click", (e) => {
+                const star = e.target.closest(".rs-star");
+                if (!star) return;
+                selectedStars = parseInt(star.dataset.value, 10);
+                starsPicker.querySelectorAll(".rs-star").forEach((s) => {
+                    s.classList.toggle("active", parseInt(s.dataset.value, 10) <= selectedStars);
+                });
+            });
+
+            fotoInput.addEventListener("change", () => {
+                const file = fotoInput.files[0];
+                if (!file) { previewImg.style.display = "none"; previewImg.src = ""; return; }
+                const reader = new FileReader();
+                reader.onload = (ev) => { previewImg.src = ev.target.result; previewImg.style.display = "block"; };
+                reader.readAsDataURL(file);
+            });
+
+            zoomModal.addEventListener("click", () => {
+                zoomModal.classList.remove("open");
+                zoomImg.src = "";
+            });
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const nombre = nombreInput.value.trim();
+                const comentario = comentarioInput.value.trim();
+                const file = fotoInput.files[0];
+                if (!nombre || !comentario) {
+                    statusEl.textContent = "Por favor completa tu nombre y comentario.";
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                statusEl.textContent = file ? "Subiendo foto y guardando reseña..." : "Guardando reseña...";
+
+                try {
+                    let imagenUrl = "";
+                    if (file) imagenUrl = await subirImagenCloudinary(file);
+
+                    await addDoc(collection(db, "resenas"), {
+                        nombre,
+                        estrellas: selectedStars,
+                        comentario,
+                        imagenUrl,
+                        fecha: serverTimestamp()
+                    });
+
+                    form.reset();
+                    selectedStars = 5;
+                    starsPicker.querySelectorAll(".rs-star").forEach((s) => s.classList.add("active"));
+                    previewImg.style.display = "none";
+                    previewImg.src = "";
+                    statusEl.textContent = "¡Gracias por tu reseña! Ya aparece abajo.";
+                } catch (err) {
+                    console.error(err);
+                    statusEl.textContent = "Hubo un error al enviar tu reseña. Intenta de nuevo.";
+                } finally {
+                    submitBtn.disabled = false;
+                }
+            });
+
+            if (unsubscribeResenas) unsubscribeResenas();
+            const q = query(collection(db, "resenas"), orderBy("fecha", "desc"));
+            unsubscribeResenas = onSnapshot(q, (snapshot) => {
+                listEl.innerHTML = "";
+                if (snapshot.empty) {
+                    listEl.innerHTML = '<div class="rs-empty">Aún no hay reseñas. ¡Sé el primero en opinar!</div>';
+                    return;
+                }
+
+                snapshot.forEach((doc) => {
+                    const r = doc.data();
+                    const card = document.createElement("div");
+                    card.className = "rs-review-item";
+
+                    const header = document.createElement("div");
+                    header.className = "rs-review-header";
+
+                    const authorWrap = document.createElement("div");
+                    const author = document.createElement("div");
+                    author.className = "rs-author";
+                    author.textContent = r.nombre || "Cliente";
+
+                    const dateEl = document.createElement("div");
+                    dateEl.className = "rs-date";
+                    dateEl.textContent = (r.fecha && typeof r.fecha.toDate === "function")
+                        ? r.fecha.toDate().toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" })
+                        : "Reciente";
+
+                    authorWrap.appendChild(author);
+                    authorWrap.appendChild(dateEl);
+
+                    const stars = document.createElement("div");
+                    stars.className = "rs-rating-stars";
+                    const n = Math.min(5, Math.max(1, parseInt(r.estrellas || 5, 10)));
+                    stars.textContent = "★".repeat(n) + "☆".repeat(5 - n);
+
+                    header.appendChild(authorWrap);
+                    header.appendChild(stars);
+
+                    const comment = document.createElement("p");
+                    comment.className = "rs-comment";
+                    comment.textContent = r.comentario || "";
+
+                    card.appendChild(header);
+                    card.appendChild(comment);
+
+                    if (r.imagenUrl) {
+                        const img = document.createElement("img");
+                        img.className = "rs-photo";
+                        img.src = r.imagenUrl;
+                        img.alt = "Foto de reseña";
+                        img.loading = "lazy";
+                        img.addEventListener("click", () => {
+                            zoomImg.src = r.imagenUrl;
+                            zoomModal.classList.add("open");
+                        });
+                        card.appendChild(img);
+                    }
+
+                    listEl.appendChild(card);
+                });
+            }, (err) => {
+                console.error(err);
+                listEl.innerHTML = '<div class="rs-empty">No se pudieron cargar las reseñas por el momento.</div>';
+            });
+        };
     </script>
 </body>
 </html>
